@@ -21,6 +21,9 @@ state Fishing {
     var caught: number = 0.0;
     var species: number = 0.0;
     var sound: number = 1.0;
+    var size: number = 0.0;
+    var run: number = 0.0;
+    var streak: number = 0.0;
 }
 script Lake {
     var names: List<String> = ["Yellow perch", "Rainbow trout", "Largemouth bass", "Brook trout", "Northern pike", "Golden koi"];
@@ -32,6 +35,8 @@ script Lake {
     var page: number = 0.0;
     var delay: number = 0.0;
     var minute: number = -1.0;
+    var next_run: number = 0.0;
+    var praise: number = 0.0;
 
     fn show(id: String, active: bool) { World.set_active(World.find(id), active); }
     fn say(id: String, words: String) { Ui.set_text(World.find(id), words); }
@@ -64,8 +69,12 @@ script Lake {
     }
     fn ready() { change(READY,"Tap the lake to cast or press Space","Cast line"); }
     fn lost(words: String) {
+        var text = words;
+        if Fishing.streak >= 2.0 { text = words + " Streak lost."; }
+        Fishing.streak = 0.0;
+        Fishing.run = 0.0;
         cue("lost");
-        change(LOST,words,"Try again");
+        change(LOST,text,"Try again");
     }
     fn open_card(id: number) {
         Fishing.panel = id;
@@ -79,6 +88,7 @@ script Lake {
         show("upgrade",id == 2.0 && Fishing.rod < 4.0);
         show("sound",id == 2.0);
         for i in 0..6 {
+            show("plate",id != 2.0);
             let pic = "fish-" + i.fixed(0);
             show(pic,id != 2.0 && page == i);
             Ui.set_class(World.find(pic),"hidden",Save.number(key(i),0.0) == 0.0);
@@ -146,8 +156,11 @@ script Lake {
     }
     fn land() {
         page = Fishing.fish;
-        let cm = Random.int(minimum[page],maximum[page]);
-        let reward = round(prices[page]*(0.6+0.6*cm/maximum[page]));
+        let cm = Fishing.size;
+        Fishing.streak += 1.0;
+        Fishing.run = 0.0;
+        let bonus = 1.0+0.25*min(Fishing.streak-1.0,4.0);
+        let reward = round(prices[page]*(0.6+0.6*cm/maximum[page])*bonus);
         Fishing.coins += reward;
         Fishing.caught += 1.0;
         let best = Save.number(key(page),0.0);
@@ -164,6 +177,7 @@ script Lake {
         say("name",names[page]);
         say("detail",cm.fixed(0)+" cm  ·  +"+reward.fixed(0)+" coins");
         say("extra","Recorded in your journal");
+        if Fishing.streak >= 2.0 { say("extra","Catch streak ×"+Fishing.streak.fixed(0)+"  ·  coin bonus +"+((bonus-1.0)*100.0).fixed(0)+"%"); }
         if Fishing.species == 6.0 { say("extra","Pineglass collection complete!"); }
         cue("catch");
     }
@@ -171,17 +185,29 @@ script Lake {
         let held = Input.Keyboard.is_down("Space") || Input.Pointer.is_down("Left") || Ui.is_held(World.find("cast"));
         let bonus = Fishing.rod-1.0;
         let id = Fishing.fish;
-        var pull = 0.27+0.026*id;
-        if sin(Fishing.elapsed*3.7+id)>0.51 { pull += 0.48; }
+        let heft = (Fishing.size-minimum[id])/(maximum[id]-minimum[id]);
+        var pull = 0.24+0.026*id+0.12*heft;
+        if Fishing.run > 0.0 {
+            Fishing.run -= dt;
+            pull += 0.65+0.3*heft;
+            if Fishing.run <= 0.0 { next_run = Fishing.elapsed+Random.int(15.0,40.0)/10.0; }
+        } else if Fishing.elapsed >= next_run {
+            Fishing.run = Random.int(8.0,17.0)/10.0;
+            cue("splash");
+        }
         if held {
             Fishing.tension += dt*pull*(1.0-bonus*0.096);
             Fishing.progress += dt*(0.38+bonus*0.045)/(1.0+0.074*id);
             say("hint-text","Reeling in… watch the tension");
         } else {
             Fishing.tension = max(0.0,Fishing.tension-dt*0.74);
-            Fishing.progress = max(0.0,Fishing.progress-dt*0.048);
+            var slack = 0.048;
+            if Fishing.run > 0.0 { slack = 0.14; }
+            Fishing.progress = max(0.0,Fishing.progress-dt*slack);
             say("hint-text","Hold to reel · Release to ease tension");
         }
+        if Fishing.elapsed < praise { say("hint-text","Perfect hook! Head start"); }
+        if Fishing.run > 0.0 { say("hint-text","It's running! Let it take line"); }
         if Fishing.tension>0.72 { say("hint-text","Release! The line is tight"); }
         Ui.set_fill(World.find("tension"),clamp(Fishing.tension,0.0,1.0));
         Ui.set_fill(World.find("reeled"),clamp(Fishing.progress,0.0,1.0));
@@ -228,15 +254,29 @@ script Lake {
             if pressed { ready(); }
             else if Fishing.elapsed>=delay {
                 Fishing.fish = choose_fish();
+                let low = minimum[Fishing.fish];
+                let high = maximum[Fishing.fish];
+                Fishing.size = Random.int(low,high);
+                let trophy = round(low+(high-low)*0.75);
+                if Random.int(1.0,100.0) <= 22.0 { Fishing.size = max(Fishing.size,Random.int(trophy,high)); }
                 cue("bite");
-                change(BITE,"Bite! Tap now or press Space","Hook!");
+                if Fishing.size >= trophy { change(BITE,"Big one! Tap now or press Space","Hook!"); }
+                else { change(BITE,"Bite! Tap now or press Space","Hook!"); }
             }
         } else if Fishing.phase == BITE {
             if pressed || clicked_water {
+                let perfect = Fishing.elapsed < 0.5;
                 Fishing.tension = 0.12;
                 Fishing.progress = 0.02;
+                Fishing.run = 0.0;
+                next_run = Random.int(12.0,30.0)/10.0;
                 cue("splash");
                 change(FIGHT,"Hold to reel · Release to ease tension","Hold to reel");
+                praise = 0.0;
+                if perfect {
+                    Fishing.progress = 0.17;
+                    praise = 1.4;
+                }
             } else if Fishing.elapsed>2.25 { lost("Missed the bite!"); }
         } else if Fishing.phase == FIGHT { reel(dt); }
         else if Fishing.phase == LOST && (pressed || Fishing.elapsed>1.8) { ready(); }
@@ -267,6 +307,11 @@ script Rod {
         if Fishing.phase == FIGHT {
             arc = -0.27-Fishing.tension*0.7;
             x += (0.5-x)*Fishing.progress+0.048*sin(Fishing.elapsed*4.0);
+            if Fishing.run > 0.0 {
+                arc -= 0.22;
+                x += 0.035*sin(Fishing.elapsed*17.0);
+                y -= 0.02*abs(sin(Fishing.elapsed*9.0));
+            }
             y += (0.79-y)*Fishing.progress;
         }
         this.sprite.shader_params.x = x;

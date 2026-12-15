@@ -30,8 +30,9 @@
     border: 2px solid #f1cf85; border-radius: 28px; box-shadow: 0px 6px 0px #081b2848; gap: 10px; }
 .eyebrow { width: 290px; height: 21px; font-size: 16px; color: #a9e8dd; }
 .fish-title { width: 292px; height: 42px; font-size: 30px; }
-.fish { width: 232px; height: 138px; }
-.fish.hidden { tint: #193c4a; }
+.plate { width: 268px; height: 150px; background: #f2e4c1; border: 2px solid #f1cf85; border-radius: 20px; }
+.fish { width: 232px; height: 138px; tint: #ffffff; }
+.fish.hidden { tint: #2b3f48; }
 .detail { width: 300px; height: 24px; font-size: 17px; }
 .pager { width: 266px; height: 48px; }
 .page { width: 111px; height: 45px; }
@@ -49,6 +50,7 @@
 }
 @media (max-height: 510px) {
     .modal { gap: 4px; }
+    .plate { width: 150px; height: 80px; }
     .fish { width: 123px; height: 72px; }
     .control { y: 59px; gap: 6px; height: 108px; }
     .gold { height: 45px; }

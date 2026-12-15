@@ -50,8 +50,9 @@ for key,label in [('reeled','Reeled'),('tension','Tension')]:
 ui('modal','column modal')
 ui('eyebrow','eyebrow','Catch journal','modal')
 ui('name','title fish-title','Rainbow trout','modal')
+ui('plate','plate row',parent='modal')
 for i in range(6):
-    ui('fish-'+str(i),'fish',parent='modal',image='fish-'+str(i))
+    ui('fish-'+str(i),'fish',parent='plate',image='fish-'+str(i))
 ui('detail','detail','Best catch','modal')
 ui('extra','detail','Look for fish by the reeds','modal')
 ui('pager','row pager',parent='modal')

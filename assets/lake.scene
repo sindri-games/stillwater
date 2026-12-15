@@ -956,6 +956,38 @@
       "parent": "modal"
     },
     {
+      "id": "plate",
+      "name": "plate",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "plate",
+            "row"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 132,
+          "anchor": "center"
+        }
+      },
+      "parent": "modal"
+    },
+    {
       "id": "fish-0",
       "name": "fish-0",
       "components": {
@@ -972,11 +1004,11 @@
             1,
             1
           ],
-          "layer": 132,
+          "layer": 133,
           "anchor": "center"
         }
       },
-      "parent": "modal"
+      "parent": "plate"
     },
     {
       "id": "fish-1",
@@ -995,11 +1027,11 @@
             1,
             1
           ],
-          "layer": 133,
+          "layer": 134,
           "anchor": "center"
         }
       },
-      "parent": "modal"
+      "parent": "plate"
     },
     {
       "id": "fish-2",
@@ -1018,11 +1050,11 @@
             1,
             1
           ],
-          "layer": 134,
+          "layer": 135,
           "anchor": "center"
         }
       },
-      "parent": "modal"
+      "parent": "plate"
     },
     {
       "id": "fish-3",
@@ -1041,11 +1073,11 @@
             1,
             1
           ],
-          "layer": 135,
+          "layer": 136,
           "anchor": "center"
         }
       },
-      "parent": "modal"
+      "parent": "plate"
     },
     {
       "id": "fish-4",
@@ -1064,11 +1096,11 @@
             1,
             1
           ],
-          "layer": 136,
+          "layer": 137,
           "anchor": "center"
         }
       },
-      "parent": "modal"
+      "parent": "plate"
     },
     {
       "id": "fish-5",
@@ -1087,11 +1119,11 @@
             1,
             1
           ],
-          "layer": 137,
+          "layer": 138,
           "anchor": "center"
         }
       },
-      "parent": "modal"
+      "parent": "plate"
     },
     {
       "id": "detail",
@@ -1112,7 +1144,7 @@
             1,
             1
           ],
-          "layer": 138,
+          "layer": 139,
           "anchor": "center"
         }
       },
@@ -1137,7 +1169,7 @@
             1,
             1
           ],
-          "layer": 139,
+          "layer": 140,
           "anchor": "center"
         }
       },
@@ -1169,7 +1201,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 140,
+          "layer": 141,
           "anchor": "center"
         }
       },
@@ -1202,7 +1234,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 141,
+          "layer": 142,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1230,7 +1262,7 @@
             1,
             1
           ],
-          "layer": 142,
+          "layer": 143,
           "anchor": "center"
         }
       },
@@ -1263,7 +1295,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 143,
+          "layer": 144,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1291,7 +1323,7 @@
             1,
             1
           ],
-          "layer": 144,
+          "layer": 145,
           "anchor": "center"
         }
       },
@@ -1324,7 +1356,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 145,
+          "layer": 146,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1353,7 +1385,7 @@
             1,
             1
           ],
-          "layer": 146,
+          "layer": 147,
           "anchor": "center"
         }
       },
@@ -1386,7 +1418,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 147,
+          "layer": 148,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1415,7 +1447,7 @@
             1,
             1
           ],
-          "layer": 148,
+          "layer": 149,
           "anchor": "center"
         }
       },
@@ -1448,7 +1480,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 149,
+          "layer": 150,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1477,7 +1509,7 @@
             1,
             1
           ],
-          "layer": 150,
+          "layer": 151,
           "anchor": "center"
         }
       },
