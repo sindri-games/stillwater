@@ -32,7 +32,7 @@ fn pine(p:vec2f, h:f32, seed:f32, t:f32) -> vec2f {
     let tier=fract(v*12.+x*bend*1.8+seed);
     let edge=(1.-v)*(.15+.09*tier)+.008+.021*sin(v*184.+seed*20.)+.018*noise(p*315.);
     let mask=1.-smoothstep(edge,edge+.007,abs(x));
-    let lit=smoothstep(.25,1.,tier)*smoothstep(.6*edge,-edge,x)+.35*smoothstep(.5*edge,edge,abs(x));
+    let lit=smoothstep(.45,1.,tier)*smoothstep(.6*edge,-edge,x)+.15*smoothstep(.7*edge,edge,abs(x));
     return vec2f(mask,clamp(lit,0.,1.));
 }
 
@@ -75,9 +75,9 @@ fn skyline(p:vec2f,aspect:f32,t:f32,day:f32,sun:vec2f,solar:f32,warm:f32) -> vec
             if tree.x<=0. {continue;}
             let v=clamp((.407-p.y)/height,0.,1.);
             let grain=.14*noise(p*182.)+.25*hash(vec2f(f,3));
-            var green=mix(vec3f(.012,.045,.036),vec3f(.07,.16,.09),.35+.45*v+grain);
-            green+=vec3f(.3,.34,.13)*tree.y*(.45+.5*warm);
-            let haze=.62*f/13.;
+            var green=mix(vec3f(.008,.035,.028),vec3f(.04,.11,.06),.25+.4*v+grain);
+            green+=vec3f(.16,.17,.06)*tree.y*(.35+.4*warm);
+            let haze=.38*f/13.;
             green=mix(green,mix(behind,vec3f(.42,.38,.52),.4),haze);
             c=mix(c,green,tree.x);
         }
