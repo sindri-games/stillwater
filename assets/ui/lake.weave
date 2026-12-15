@@ -18,7 +18,7 @@
 .gold:hover { background: #ffdc88; }
 .gold:active { background: #ffaf42; }
 .action { width: 200px; height: 34px; line-height: 34px; font-size: 27px; color: #442719; }
-.meters { anchor: bottom; y: 197px; width: 276px; height: 68px; gap: 2px; }
+.meters { anchor: top; y: -61px; width: 276px; height: 68px; gap: 2px; }
 .meter { height: 24px; width: 250px; }
 .metric { width: 62px; height: 23px; font-size: 15px; }
 .track { background: #244557; border-radius: 5px; width: 163px; height: 11px; }
@@ -52,7 +52,18 @@
     .fish { width: 123px; height: 72px; }
     .control { y: 59px; gap: 6px; height: 108px; }
     .gold { height: 45px; }
-    .meters { y: 150px; }
+    .meters { y: -123px; height: 56px; }
     .hint { height: 32px; }
     .brand { y: -46px; height: 75px; }
+}
+@media (max-width: 950px) and (min-height: 511px) {
+    .meters { y: -151px; }
+}
+@media (max-width: 610px) and (min-height: 511px) {
+    .meters { y: -221px; }
+}
+@media (max-width: 610px) and (max-height: 510px) {
+    .meters { anchor: top_left; x: 116px; y: -123px; width: 220px; }
+    .meter { width: 211px; }
+    .track, .fill { width: 127px; }
 }
