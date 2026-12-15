@@ -52,8 +52,8 @@ jobs:
         working-directory: sindri-engine
         shell: bash
         run: |
-          cargo build --locked --release -p sindri-player --lib --target wasm32-unknown-unknown
-          cargo build --locked --release -p sindri-export --bin sindri-export
+          cargo build --release -p sindri-player --lib --target wasm32-unknown-unknown
+          cargo build --release -p sindri-export --bin sindri-export
           version=$(awk '/name = "wasm-bindgen"/ { found=1; next } found && /^version = / { gsub(/"/, "", $3); print $3; exit }' Cargo.lock)
           test -n "$version"
           cargo install wasm-bindgen-cli --version "$version" --locked
