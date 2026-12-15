@@ -190,7 +190,7 @@ script Lake {
             return;
         }
         let id = "buy"+row.fixed(0);
-        say(id+"-name",goods[i]+"  ·  "+levels[i].fixed(0));
+        say(id+"-name",goods[i]+"  ·  Lv " +levels[i].fixed(0));
         say(id+"-desc",effects[i]);
         Ui.set_class(World.find(id),"available",count>0.0);
         Ui.set_class(World.find(id+"-tag"),"lit",count>0.0);
@@ -205,7 +205,15 @@ script Lake {
             say(id+"-qty","Buy "+count.fixed(0));
         }
     }
+    var painted_aisle: number = -1.0;
     fn market() {
+        // Keep only the current four illustrations in the row layouts.
+        if painted_aisle != Fishing.aisle {
+            for i in 0..40 {
+                show("item-"+i.fixed(0),floor(i/4.0) == Fishing.aisle);
+            }
+            painted_aisle = Fishing.aisle;
+        }
         var ledger = short(Fishing.coins)+" coins   ·   +"+short(Fishing.rate*rush_factor())+"/s";
         if Fishing.rush>0.0 { ledger = short(Fishing.coins)+"  ·  +"+short(3.0*Fishing.rate)+"/s  ·  ×3 "+Fishing.rush.fixed(0)+"s"; }
         say("ledger",ledger);
@@ -302,6 +310,7 @@ script Lake {
         load_shop();
         wallet();
         show("modal", false);
+        show("shade",false);
         ready();
     }
 
@@ -334,6 +343,8 @@ script Lake {
     }
     fn open_card(id: number) {
         Fishing.panel = id;
+        show("shade",id>0.0);
+        show("gear-art",id==2.0);
         show("travel",id == 0.0 && Fishing.phase == READY);
         show("control",id == 0.0);
         show("meters",id == 0.0 && Fishing.phase == FIGHT);

@@ -83,13 +83,15 @@ jobs:
         run: tools-bin/sindri project check stillwater
       - name: Play the scripted runs
         run: stillwater/tests/play.sh "$PWD/tools-bin/sindri"
-      - name: Picture the lake
+      - name: Capture the lake, upgrade shop and journal
         if: always()
         working-directory: stillwater
         run: |
           mkdir -p ../shots
           for size in 1280x720 390x844; do
             ../tools-bin/sindri render capture --size "$size" --steps 'wait:0.2' --out "../shots/lake-$size.png"
+            ../tools-bin/sindri render capture --size "$size" --steps 'wait:0.2 click:coins wait:0.1' --out "../shots/shop-$size.png"
+            ../tools-bin/sindri render capture --size "$size" --steps 'wait:0.2 click:journal wait:0.1' --out "../shots/journal-$size.png"
           done
       - name: Upload pictures
         if: always()
