@@ -1,0 +1,9 @@
+wait:0.15 click:travel wait:0.12 expect:Fishing.location=1
+move:1010,421 down up wait:0.85 expect:Fishing.bullseye=1 expect:Fishing.phase=2
+wait:1.05 expect:Fishing.phase=3 expect:Fishing.fish=6 click:cast
+hold:Space wait:0.92 release:Space expect:Fishing.run>0
+set:Fishing.counter=-1 key:ArrowLeft wait:0.05 expect:Fishing.run=0 expect:Fishing.progress>0.6
+hold:Space wait:1.53 release:Space wait:0.22
+expect:Fishing.caught=1 expect:Fishing.panel=3 expect:Fishing.coins>35
+click:close click:travel wait:0.1 expect:Fishing.location=2
+click:travel wait:0.1 expect:Fishing.location=0

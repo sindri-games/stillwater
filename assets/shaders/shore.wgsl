@@ -3,9 +3,40 @@
 fn seed(i:f32)->f32 {return fract(sin(i*34.73)*7315.371);}
 fn sprite_shader(input:SpriteShaderInput)->vec4f {
     let p=input.local_uv;
-    let aspect=input.params.x;
-    let t=input.params.y;
-    let day=input.params.z;
+    let aspect=abs(input.params.x);
+    let space=input.params.x<0.;
+    let t=abs(input.params.y);
+    let hot=input.params.y<0.;
+    let day=clamp(.53+sin((16.15+t*.1-6.)*.2617994)*2.8,0.,1.);
+    // The run direction uses the otherwise idle halo channel during a fight.
+    if input.params.z==0. && abs(input.params.w)>.9 {
+        let dir=input.params.w;
+        let point=vec2f((p.x-.5)*dir-.28,p.y-.53)*vec2f(min(1.6,aspect),1.);
+        let radius=length(point);
+        let chevron=abs(point.x+abs(point.y)-.011-.005*sin(t*11.));
+        if abs(point.y)<.024 && chevron<.007 {return vec4f(1.,.74,.21,1.);}
+        if radius<.045 {return vec4f(.006,.021,.058,.88);}
+        if radius<.048 {return vec4f(1.,.78,.23,.98);}
+    }
+    let halo=(p-input.params.zw)*vec2f(clamp(aspect,.85,1.8),1.9);
+    let radius=length(halo);
+    if input.params.z>0. && radius<.13 {
+        let angle=atan2(halo.y,halo.x);
+        let rays=pow(abs(cos(3.*angle-t*2.)),12.);
+        let edge=abs(radius-.08);
+        let foam=abs(radius-.08*fract(t*.85));
+        let alpha=.34*exp(-edge*58.)+.76*(1.-smoothstep(.001,.004,edge))+
+            .45*(1.-smoothstep(.001,.004,foam))+.88*rays*exp(-edge*110.);
+        return vec4f(vec3f(.27,1.,.94)+vec3f(.73,.1,.06)*rays,min(1.,alpha));
+    }
+    if space {
+        let star=seed(floor(p.x*aspect*95.));
+        let mote=vec2f(fract(p.x*aspect*95.)-.5,fract(p.y+t*.08+star)-.5);
+        let glow=exp(-length(mote*vec2f(4.,390.)));
+        if hot {return vec4f(1.,.61,.08,glow);}
+        return vec4f(.2,.92,1.,glow*smoothstep(.45,.85,p.y));
+    }
+
     let side=select(1.,-1.,p.x>.5);
     let x=min(p.x,1.-p.x)*aspect;
     let width=min(.24*aspect,.32);

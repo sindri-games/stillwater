@@ -6,6 +6,11 @@ const BITE: number = 3.0;
 const FIGHT: number = 4.0;
 const LOST: number = 5.0;
 state Fishing {
+    var location: number = 0.0;
+    var target_x: number = 0.0;
+    var target_y: number = 0.0;
+    var bullseye: number = 0.0;
+    var counter: number = 0.0;
     var seconds: number = 0.0;
     var hour: number = 16.15;
     var phase: number = 0.0;
@@ -26,16 +31,17 @@ state Fishing {
     var streak: number = 0.0;
 }
 script Lake {
-    var names: List<String> = ["Yellow perch", "Rainbow trout", "Largemouth bass", "Brook trout", "Northern pike", "Golden koi"];
-    var habitats: List<String> = ["Near the dock", "Open water", "Near the dock", "Open water", "Near the far shore", "Far shore at dawn or dusk"];
-    var minimum: List<number> = [15.0,25.0,25.0,18.0,55.0,50.0];
-    var maximum: List<number> = [37.0,62.0,68.0,42.0,110.0,95.0];
-    var prices: List<number> = [8.0,15.0,17.0,14.0,27.0,60.0];
+    var names: List<String> = ["Yellow perch", "Rainbow trout", "Largemouth bass", "Brook trout", "Northern pike", "Golden koi", "Comet angler", "Basalt puffer"];
+    var habitats: List<String> = ["Near the dock", "Open water", "Near the dock", "Open water", "Near the far shore", "Far shore at dawn or dusk", "Starfall Sea", "Brimstone Spa"];
+    var minimum: List<number> = [15.0,25.0,25.0,18.0,55.0,50.0,32.0,18.0];
+    var maximum: List<number> = [37.0,62.0,68.0,42.0,110.0,95.0,142.0,83.0];
+    var prices: List<number> = [8.0,15.0,17.0,14.0,27.0,60.0,35.0,44.0];
     var upgrades: List<number> = [0.0,20.0,45.0,85.0,0.0];
     var page: number = 0.0;
     var delay: number = 0.0;
     var minute: number = -1.0;
     var next_run: number = 0.0;
+    var counter_until: number = 0.0;
     var praise: number = 0.0;
 
     fn show(id: String, active: bool) { World.set_active(World.find(id), active); }
@@ -52,7 +58,7 @@ script Lake {
         Fishing.caught = Save.number("lake.caught", 0.0);
         Fishing.rod = clamp(Save.number("lake.rod", 1.0), 1.0, 4.0);
         Fishing.sound = Save.number("lake.sound", 1.0);
-        for i in 0..6 {
+        for i in 0..8 {
             if Save.number(key(i), 0.0) > 0.0 { Fishing.species += 1.0; }
         }
         wallet();
@@ -61,13 +67,18 @@ script Lake {
     }
 
     fn change(mode: number, hint: String, verb: String) {
+        show("travel",mode == READY);
         Fishing.phase = mode;
         Fishing.elapsed = 0.0;
         say("hint-text",hint);
         say("verb",verb);
         show("meters",mode == FIGHT);
     }
-    fn ready() { change(READY,"Tap the lake to cast or press Space","Cast line"); }
+    fn ready() {
+        change(READY,"Tap the halo for +15 or cast with Space","Cast line");
+        if Fishing.location == 1.0 { say("hint-text","Fast runs · Pull against the fish"); }
+        if Fishing.location == 2.0 { say("hint-text","Hot line · Reel in short bursts"); }
+    }
     fn lost(words: String) {
         var text = words;
         if Fishing.streak >= 2.0 { text = words + " Streak lost."; }
@@ -78,6 +89,7 @@ script Lake {
     }
     fn open_card(id: number) {
         Fishing.panel = id;
+        show("travel",id == 0.0 && Fishing.phase == READY);
         show("control",id == 0.0);
         show("meters",id == 0.0 && Fishing.phase == FIGHT);
         show("modal",id > 0.0);
@@ -87,14 +99,14 @@ script Lake {
         show("pager",id == 1.0);
         show("upgrade",id == 2.0 && Fishing.rod < 4.0);
         show("sound",id == 2.0);
-        for i in 0..6 {
+        for i in 0..8 {
             show("plate",id != 2.0);
             let pic = "fish-" + i.fixed(0);
             show(pic,id != 2.0 && page == i);
             Ui.set_class(World.find(pic),"hidden",Save.number(key(i),0.0) == 0.0);
         }
         if id == 1.0 {
-            say("eyebrow","Journal  ·  " + Fishing.species.fixed(0) + " / 6 found  ·  " + Fishing.caught.fixed(0) + " caught");
+            say("eyebrow","Journal  ·  " + Fishing.species.fixed(0) + " / 8 found  ·  " + Fishing.caught.fixed(0) + " caught");
             say("name",names[page]);
             let best = Save.number(key(page),0.0);
             if best == 0.0 { say("detail","Undiscovered"); }
@@ -117,8 +129,8 @@ script Lake {
     fn card_input() {
         if clicked("close") || Input.Keyboard.just_pressed("Escape") { open_card(0.0); return; }
         if Fishing.panel == 1.0 {
-            if clicked("next") || Input.Keyboard.just_pressed("ArrowRight") { page = (page+1.0)%6.0; open_card(1.0); }
-            if clicked("prev") || Input.Keyboard.just_pressed("ArrowLeft") { page = (page+5.0)%6.0; open_card(1.0); }
+            if clicked("next") || Input.Keyboard.just_pressed("ArrowRight") { page = (page+1.0)%8.0; open_card(1.0); }
+            if clicked("prev") || Input.Keyboard.just_pressed("ArrowLeft") { page = (page+7.0)%8.0; open_card(1.0); }
         }
         if Fishing.panel == 2.0 {
             if clicked("sound") {
@@ -140,6 +152,7 @@ script Lake {
         }
     }
     fn choose_fish() -> number {
+        if Fishing.location > 0.0 { return 5.0+Fishing.location; }
         let roll = Random.int(1.0,100.0);
         if Fishing.aim_y > 0.67 {
             if roll <= 54.0 { return 0.0; }
@@ -160,7 +173,8 @@ script Lake {
         Fishing.streak += 1.0;
         Fishing.run = 0.0;
         let bonus = 1.0+0.25*min(Fishing.streak-1.0,4.0);
-        let reward = round(prices[page]*(0.6+0.6*cm/maximum[page])*bonus);
+        var reward = round(prices[page]*(0.6+0.6*cm/maximum[page])*bonus);
+        if Fishing.bullseye > 0.0 { reward += 15.0; }
         Fishing.coins += reward;
         Fishing.caught += 1.0;
         let best = Save.number(key(page),0.0);
@@ -173,12 +187,13 @@ script Lake {
         open_card(3.0);
         say("eyebrow","Landed");
         if cm > best { say("eyebrow","New personal best"); }
-        if best == 0.0 { say("eyebrow","New species  ·  " + Fishing.species.fixed(0) + " / 6"); }
+        if best == 0.0 { say("eyebrow","New species  ·  " + Fishing.species.fixed(0) + " / 8"); }
         say("name",names[page]);
         say("detail",cm.fixed(0)+" cm  ·  +"+reward.fixed(0)+" coins");
         say("extra","Recorded in your journal");
         if Fishing.streak >= 2.0 { say("extra","Catch streak ×"+Fishing.streak.fixed(0)+"  ·  coin bonus +"+((bonus-1.0)*100.0).fixed(0)+"%"); }
-        if Fishing.species == 6.0 { say("extra","Pineglass collection complete!"); }
+        if Fishing.bullseye > 0.0 { say("extra","Halo hit · includes 15 bonus coins"); }
+        if Fishing.species == 8.0 { say("extra","Journal complete!"); }
         cue("catch");
     }
     fn reel(dt: number) {
@@ -187,28 +202,62 @@ script Lake {
         let id = Fishing.fish;
         let heft = (Fishing.size-minimum[id])/(maximum[id]-minimum[id]);
         var pull = 0.24+0.026*id+0.12*heft;
+        // Each dash gives one chance to pull against the fish.
+        if Fishing.run > 0.0 && Fishing.counter != 0.0 {
+            var side = 0.0;
+            if Input.Keyboard.just_pressed("ArrowLeft") { side = -1.0; }
+            if Input.Keyboard.just_pressed("ArrowRight") { side = 1.0; }
+            if Input.Pointer.just_pressed("Left") && !Input.Pointer.over_ui {
+                side = 1.0;
+                if Input.Pointer.overlay_x < 0.0 { side = -1.0; }
+            }
+            if side == Fishing.counter {
+                Fishing.run = 0.0;
+                Fishing.progress += 0.24;
+                Fishing.tension = max(0.0,Fishing.tension-0.38);
+                counter_until = Fishing.elapsed+0.85;
+                next_run = Fishing.elapsed+1.6;
+                cue("bite");
+            }
+            if side != 0.0 { Fishing.counter = 0.0; }
+        }
         if Fishing.run > 0.0 {
             Fishing.run -= dt;
-            pull += 0.65+0.3*heft;
-            if Fishing.run <= 0.0 { next_run = Fishing.elapsed+Random.int(15.0,40.0)/10.0; }
+            pull += 0.39+0.12*heft;
+            if Fishing.run <= 0.0 {
+                Fishing.counter = 0.0;
+                next_run = Fishing.elapsed+Random.int(15.0,40.0)/10.0;
+                if Fishing.location == 1.0 { next_run = Fishing.elapsed+0.85; }
+            }
         } else if Fishing.elapsed >= next_run {
-            Fishing.run = Random.int(8.0,17.0)/10.0;
+            Fishing.run = Random.int(11.0,17.0)/10.0;
+            Fishing.counter = 1.0;
+            if Random.int(1.0,2.0) == 1.0 { Fishing.counter = -1.0; }
             cue("splash");
+        }
+        var cooling = 0.74;
+        if Fishing.location == 2.0 {
+            pull += 0.37*Fishing.tension+0.17;
+            cooling = 1.23;
         }
         if held {
             Fishing.tension += dt*pull*(1.0-bonus*0.096);
-            Fishing.progress += dt*(0.38+bonus*0.045)/(1.0+0.074*id);
+            Fishing.progress += dt*(0.40+bonus*0.045)/(1.0+0.074*id);
             say("hint-text","Reeling in… watch the tension");
+            if Fishing.location == 2.0 { say("hint-text","Heating up! Release to cool"); }
         } else {
-            Fishing.tension = max(0.0,Fishing.tension-dt*0.74);
-            var slack = 0.048;
-            if Fishing.run > 0.0 { slack = 0.14; }
+            Fishing.tension = max(0.0,Fishing.tension-dt*cooling);
+            var slack = 0.036;
+            if Fishing.run > 0.0 { slack = 0.085; }
             Fishing.progress = max(0.0,Fishing.progress-dt*slack);
             say("hint-text","Hold to reel · Release to ease tension");
         }
         if Fishing.elapsed < praise { say("hint-text","Perfect hook! Head start"); }
         if Fishing.run > 0.0 { say("hint-text","It's running! Let it take line"); }
+        if Fishing.elapsed < counter_until { say("hint-text","Turned it! +24% reeled"); }
         if Fishing.tension>0.72 { say("hint-text","Release! The line is tight"); }
+        if Fishing.counter < 0.0 { say("hint-text","Release · Tap LEFT water or press Left"); }
+        if Fishing.counter > 0.0 { say("hint-text","Release · Tap RIGHT water or press Right"); }
         Ui.set_fill(World.find("tension"),clamp(Fishing.tension,0.0,1.0));
         Ui.set_fill(World.find("reeled"),clamp(Fishing.progress,0.0,1.0));
         Ui.set_class(World.find("tension"),"danger",Fishing.tension>0.72);
@@ -223,9 +272,16 @@ script Lake {
         Fishing.hour = (16.15+Fishing.seconds/10.0)%24.0;
         this.sprite.shader_params.y = Fishing.seconds;
         this.sprite.shader_params.z = Fishing.hour;
+        this.sprite.shader_params.w = Fishing.location;
+        // Shared with the surface shader via the two unused shore parameters.
+        Fishing.target_x = 0.5+0.29*sin(Fishing.seconds*0.59+1.4);
+        Fishing.target_y = 0.565+0.073*sin(Fishing.seconds*0.94);
         if minute != floor(Fishing.hour*60.0) {
             minute = floor(Fishing.hour*60.0);
-            say("clock","Pineglass Lake  ·  "+floor(minute/60.0).padded(2)+":"+(minute%60.0).padded(2));
+            var location = "Pineglass Lake";
+            if Fishing.location == 1.0 { location = "Starfall Sea"; }
+            if Fishing.location == 2.0 { location = "Brimstone Spa"; }
+            say("clock",location+"  ·  "+floor(minute/60.0).padded(2)+":"+(minute%60.0).padded(2));
         }
         if Fishing.panel>0.0 { card_input(); return; }
         if clicked("tackle") { open_card(2.0); return; }
@@ -234,6 +290,16 @@ script Lake {
         let clicked_water = Input.Pointer.just_pressed("Left") && !Input.Pointer.over_ui;
         let pressed = clicked("cast") || Input.Keyboard.just_pressed("Space");
         if Fishing.phase == READY {
+            if clicked("travel") || Input.Keyboard.just_pressed("T") {
+                Fishing.location = (Fishing.location+1.0)%3.0;
+                minute = -1.0;
+                if Fishing.location == 1.0 { say("destination","To Brimstone Spa"); }
+                else if Fishing.location == 2.0 { say("destination","Return to Pineglass"); }
+                else { say("destination","Fly to Starfall"); }
+                ready();
+                cue("cast");
+                return;
+            }
             if Input.Keyboard.just_pressed("ArrowUp") { Fishing.aim_y = max(0.46,Fishing.aim_y-0.1); }
             if Input.Keyboard.just_pressed("ArrowDown") { Fishing.aim_y = min(0.76,Fishing.aim_y+0.1); }
             if Input.Keyboard.just_pressed("ArrowLeft") { Fishing.aim_x = max(0.1,Fishing.aim_x-0.1); }
@@ -244,12 +310,20 @@ script Lake {
             }
             if pressed || clicked_water {
                 delay = Random.int(17.0,38.0)/10.0;
+                Fishing.bullseye = 0.0;
+                let dx = (Fishing.aim_x-Fishing.target_x)*clamp(Viewport.aspect,0.85,1.8);
+                let dy = (Fishing.aim_y-Fishing.target_y)*1.9;
+                if dx*dx+dy*dy < 0.0064 {
+                    Fishing.bullseye = 1.0;
+                    delay = 1.1;
+                }
                 cue("cast");
                 change(CAST,"Line in flight…","Casting…");
             }
         } else if Fishing.phase == CAST && Fishing.elapsed>0.62 {
             cue("splash");
             change(WAIT,"Watch the float for a bite","Reel in");
+            if Fishing.bullseye > 0.0 { say("hint-text","Halo hit! Land it for +15 coins"); }
         } else if Fishing.phase == WAIT {
             if pressed { ready(); }
             else if Fishing.elapsed>=delay {
@@ -269,7 +343,10 @@ script Lake {
                 Fishing.tension = 0.12;
                 Fishing.progress = 0.02;
                 Fishing.run = 0.0;
+                Fishing.counter = 0.0;
+                counter_until = 0.0;
                 next_run = Random.int(12.0,30.0)/10.0;
+                if Fishing.location == 1.0 { next_run = 0.85; }
                 cue("splash");
                 change(FIGHT,"Hold to reel · Release to ease tension","Hold to reel");
                 praise = 0.0;
@@ -287,7 +364,17 @@ script Shore {
         this.transform.scale.x = 2.0*Viewport.aspect;
         this.sprite.shader_params.x = Viewport.aspect;
         this.sprite.shader_params.y = Fishing.seconds;
-        this.sprite.shader_params.z = clamp(0.53+sin((Fishing.hour-6.0)*0.2617994)*2.8,0.0,1.0);
+        this.sprite.shader_params.z = 0.0;
+        this.sprite.shader_params.w = 0.0;
+        if Fishing.phase == READY && Fishing.panel == 0.0 {
+            this.sprite.shader_params.z = Fishing.target_x;
+            this.sprite.shader_params.w = Fishing.target_y;
+        }
+        if Fishing.phase == FIGHT && Fishing.panel == 0.0 {
+            this.sprite.shader_params.w = Fishing.counter;
+        }
+        if Fishing.location == 2.0 { this.sprite.shader_params.y = -Fishing.seconds; }
+        if Fishing.location > 0.0 { this.sprite.shader_params.x = -Viewport.aspect; }
     }
 }
 script Rod {
@@ -301,7 +388,8 @@ script Rod {
             let a = min(1.0,Fishing.elapsed/0.62);
             x = 0.56 + (x-0.56)*a;
             y = 0.53 + (y-0.53)*a;
-            arc = 4.0*a*(1.0-a);
+            // Positive values encode flight progress for perspective and trajectory.
+            arc = 1.0+a;
         }
         if Fishing.phase == BITE { arc = -0.38; y += 0.024*sin(Fishing.elapsed*22.0); }
         if Fishing.phase == FIGHT {
@@ -309,7 +397,7 @@ script Rod {
             x += (0.5-x)*Fishing.progress+0.048*sin(Fishing.elapsed*4.0);
             if Fishing.run > 0.0 {
                 arc -= 0.22;
-                x += 0.035*sin(Fishing.elapsed*17.0);
+                x = clamp(x-0.12*Fishing.counter+0.025*sin(Fishing.elapsed*17.0),0.04,0.96);
                 y -= 0.02*abs(sin(Fishing.elapsed*9.0));
             }
             y += (0.79-y)*Fishing.progress;

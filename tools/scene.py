@@ -36,6 +36,8 @@ ui('tools','row tools')
 for key,label in [('coins','0 coins'),('journal','Journal'),('tackle','Tackle')]:
     ui(key,'glass tab row',None,'tools',key!='coins')
     ui(key+'-text','tab-text',label,key)
+ui('travel','row glass travel',button=True)
+ui('destination','destination','Fly to Starfall','travel')
 ui('control','column control')
 ui('hint','glass hint row',parent='control')
 ui('hint-text','hint-text','Tap the lake to cast','hint')
@@ -51,7 +53,7 @@ ui('modal','column modal')
 ui('eyebrow','eyebrow','Catch journal','modal')
 ui('name','title fish-title','Rainbow trout','modal')
 ui('plate','plate row',parent='modal')
-for i in range(6):
+for i in range(8):
     ui('fish-'+str(i),'fish',parent='plate',image='fish-'+str(i))
 ui('detail','detail','Best catch','modal')
 ui('extra','detail','Look for fish by the reeds','modal')
@@ -59,7 +61,7 @@ ui('pager','row pager',parent='modal')
 for key,label in [('prev','Prev'),('next','Next')]:
     ui(key,'glass row page',parent='pager',button=True)
     ui(key+'-label','tab-text',label,key)
-for key,label in [('upgrade','Upgrade'),('sound','Sound on'),('close','Back to lake')]:
+for key,label in [('upgrade','Upgrade'),('sound','Sound on'),('close','Back to fishing')]:
     ui(key,'row gold smaller',parent='modal',button=True)
     ui(key+'-label','action smaller-text',label,key)
 (assets/'lake.scene').write_text(json.dumps(dict(format_version=10,metadata={'name':'Stillwater'},entities=entities),indent=2)+'\n')

@@ -1,6 +1,6 @@
 # Stillwater
 
-A fishing game on Pineglass Lake, built with [Sindri](https://github.com/vardirhq/sindri-engine).
+A fishing game across three waters, built with [Sindri](https://github.com/vardirhq/sindri-engine).
 
 [Play in a WebGPU browser](https://vardirhq.github.io/stillwater/)
 
@@ -12,7 +12,17 @@ Tap the water to aim and cast, or use the arrow keys and Space. Wait for the flo
 
 Try the shallows for perch and bass, open water for trout, and the far shore for pike. Golden koi appear near the far shore within two game hours of dawn or dusk. A day lasts four minutes.
 
-The journal records personal bests for all six species. Spend catch rewards on stronger rods in Tackle. Progress saves locally on the device.
+The turquoise halo moves across the water. Cast inside it for a faster bite and 15 extra coins if you land the fish. During a run, release the reel and tap the side of the water marked by the arrow, or press the matching arrow key. A successful counter ends the run, relieves tension and reels in 24% of the line. You get one attempt per run.
+
+## Travel
+
+Use the destination button below the clock or press **T** between casts. All three waters are available from the start.
+
+- **Pineglass Lake** has six species, including the elusive golden koi.
+- **Starfall Sea** is home to the Comet angler. Counter its quick dashes under a ringed planet.
+- **Brimstone Spa** is a volcanic pool where the Basalt puffer heats up your line. Reel in short bursts and let it cool.
+
+The journal records personal bests for all eight species. Spend catch rewards on stronger rods in Tackle. Progress saves locally on the device.
 
 ## Development
 
