@@ -23,14 +23,17 @@ fn wind(x:f32,t:f32) -> f32 {
 }
 
 // Tapered trunk and layered boughs. Flex increases with distance from the root.
-fn pine(p:vec2f, h:f32, seed:f32, t:f32) -> f32 {
+// Returns coverage and a painterly light term: bough tips catch the light on the lit side.
+fn pine(p:vec2f, h:f32, seed:f32, t:f32) -> vec2f {
     let v=p.y/h;
-    if v<0. || v>1. {return 0.;}
+    if v<0. || v>1. {return vec2f(0.);}
     let bend=wind(seed,t-v*.3);
     let x=p.x/h-.057*v*v*bend;
     let tier=fract(v*12.+x*bend*1.8+seed);
     let edge=(1.-v)*(.15+.09*tier)+.008+.021*sin(v*184.+seed*20.)+.018*noise(p*315.);
-    return 1.-smoothstep(edge,edge+.007,abs(x));
+    let mask=1.-smoothstep(edge,edge+.007,abs(x));
+    let lit=smoothstep(.25,1.,tier)*smoothstep(.6*edge,-edge,x)+.35*smoothstep(.5*edge,edge,abs(x));
+    return vec2f(mask,clamp(lit,0.,1.));
 }
 
 fn skyline(p:vec2f,aspect:f32,t:f32,day:f32,sun:vec2f,solar:f32,warm:f32) -> vec3f {
@@ -61,13 +64,31 @@ fn skyline(p:vec2f,aspect:f32,t:f32,day:f32,sun:vec2f,solar:f32,warm:f32) -> vec
     c=paint(c,shore,vec2f(0,490),vec2f(1000,468));
     if p.x>.68 {
         let x=min(p.x,1.-p.x)*aspect;
-        for(var i=0;i<14;i++){
+        let gap=min(.028,aspect*.019);
+        let behind=c;
+        // Far trees first so the tall near ones overlap them; distance adds the valley haze.
+        for(var i=13;i>=0;i--){
             let f=f32(i);
-            let dx=x-f*min(.028,aspect*.019);
+            let dx=x-f*gap;
             let height=(.16+.185*hash(vec2f(f,3)))*(1.-.063*f);
             let tree=pine(vec2f(dx,.407-p.y),height,p.x-dx/aspect,t);
-            let pineColor=mix(vec3f(.006,.031,.028),vec3f(.069,.115,.071),.21+.46*hash(vec2f(f,3))+.14*noise(p*182.));
-            c=mix(c,pineColor,tree);
+            if tree.x<=0. {continue;}
+            let v=clamp((.407-p.y)/height,0.,1.);
+            let grain=.14*noise(p*182.)+.25*hash(vec2f(f,3));
+            var green=mix(vec3f(.012,.045,.036),vec3f(.07,.16,.09),.35+.45*v+grain);
+            green+=vec3f(.3,.34,.13)*tree.y*(.45+.5*warm);
+            let haze=.62*f/13.;
+            green=mix(green,mix(behind,vec3f(.42,.38,.52),.4),haze);
+            c=mix(c,green,tree.x);
+        }
+        // Mossy bank under the trees so they stand on land, not in mist.
+        let extent=13.*gap+.05;
+        let top=.399-.005*noise(vec2f(p.x*aspect*55.,1.))-.004*smoothstep(extent*.5,0.,x);
+        if x<extent && p.y>top {
+            let rock=noise(vec2f(p.x*aspect*140.,p.y*900.));
+            var bank=mix(vec3f(.035,.05,.03),vec3f(.16,.15,.1),rock*.8);
+            bank=mix(bank,vec3f(.24,.26,.12),smoothstep(top+.003,top,p.y)*.7);
+            c=mix(c,bank,smoothstep(extent,extent-.04,x));
         }
     }
     let night=mix(vec3f(.085,.12,.24),vec3f(1),day);

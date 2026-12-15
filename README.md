@@ -8,7 +8,7 @@ A fishing game on Pineglass Lake, built with [Sindri](https://github.com/vardirh
 
 ## Fishing
 
-Tap the water to aim and cast, or use the arrow keys and Space. Wait for the float to dip, then tap or press Space to hook the fish. Hold to reel and release before the tension bar fills. A fish can escape if you take too long.
+Tap the water to aim and cast, or use the arrow keys and Space. Wait for the float to dip, then tap or press Space to hook the fish. Hold to reel and release before the tension bar fills. Hook within half a second for a head start. When a fish runs, ease off and let it take line. Big fish fight harder, and each catch in a row adds a 25% coin bonus, up to +100%. A fish can escape if you take too long.
 
 Try the shallows for perch and bass, open water for trout, and the far shore for pike. Golden koi appear near the far shore within two game hours of dawn or dusk. A day lasts four minutes.
 
