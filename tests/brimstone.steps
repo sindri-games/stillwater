@@ -1,0 +1,6 @@
+wait:0.2 key:T key:T wait:0.1 expect:Fishing.location=2
+click:cast wait:4.4 expect:Fishing.fish=7 expect:Fishing.phase=3
+click:cast hold:Space wait:0.68 release:Space expect:Fishing.tension>0.48
+wait:0.52 expect:Fishing.tension<0.3
+set:Fishing.run=1 set:Fishing.counter=1 move:998,382 down up wait:0.03
+expect:Fishing.run=0 expect:Fishing.progress>0.35

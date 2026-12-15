@@ -69,3 +69,14 @@
     .meter { width: 211px; }
     .track, .fill { width: 127px; }
 }
+
+.travel { anchor: top_left; x: 138px; y: -138px; width: 180px; height: 42px; }
+.travel:hover { background: #24505a; }
+.destination { width: 166px; height: 24px; line-height: 22px; color: #85f3ef; }
+@media (max-width: 610px) {
+    .travel { x: 90px; y: -106px; width: 158px; }
+    .destination { width: 152px; font-size: 15px; }
+}
+@media (max-height: 510px) {
+    .travel { y: -110px; height: 36px; }
+}

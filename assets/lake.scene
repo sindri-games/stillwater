@@ -456,6 +456,67 @@
       "parent": "tackle"
     },
     {
+      "id": "travel",
+      "name": "travel",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "glass",
+            "travel"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 115,
+          "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "travel"
+        }
+      },
+      "parent": "hud"
+    },
+    {
+      "id": "destination",
+      "name": "destination",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "destination"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Fly to Starfall",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 116,
+          "anchor": "center"
+        }
+      },
+      "parent": "travel"
+    },
+    {
       "id": "control",
       "name": "control",
       "components": {
@@ -481,7 +542,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 115,
+          "layer": 117,
           "anchor": "center"
         }
       },
@@ -514,7 +575,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 116,
+          "layer": 118,
           "anchor": "center"
         }
       },
@@ -539,7 +600,7 @@
             1,
             1
           ],
-          "layer": 117,
+          "layer": 119,
           "anchor": "center"
         }
       },
@@ -571,7 +632,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 118,
+          "layer": 120,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -599,7 +660,7 @@
             1,
             1
           ],
-          "layer": 119,
+          "layer": 121,
           "anchor": "center"
         }
       },
@@ -632,7 +693,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 120,
+          "layer": 122,
           "anchor": "center"
         }
       },
@@ -664,7 +725,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 121,
+          "layer": 123,
           "anchor": "center"
         }
       },
@@ -689,7 +750,7 @@
             1,
             1
           ],
-          "layer": 122,
+          "layer": 124,
           "anchor": "center"
         }
       },
@@ -721,7 +782,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 123,
+          "layer": 125,
           "anchor": "center"
         }
       },
@@ -745,7 +806,7 @@
             1,
             1
           ],
-          "layer": 124,
+          "layer": 126,
           "anchor": "center",
           "fill": {
             "amount": 0.5,
@@ -781,7 +842,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 125,
+          "layer": 127,
           "anchor": "center"
         }
       },
@@ -806,7 +867,7 @@
             1,
             1
           ],
-          "layer": 126,
+          "layer": 128,
           "anchor": "center"
         }
       },
@@ -838,7 +899,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 127,
+          "layer": 129,
           "anchor": "center"
         }
       },
@@ -862,7 +923,7 @@
             1,
             1
           ],
-          "layer": 128,
+          "layer": 130,
           "anchor": "center",
           "fill": {
             "amount": 0.5,
@@ -898,7 +959,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 129,
+          "layer": 131,
           "anchor": "center"
         }
       },
@@ -923,7 +984,7 @@
             1,
             1
           ],
-          "layer": 130,
+          "layer": 132,
           "anchor": "center"
         }
       },
@@ -949,7 +1010,7 @@
             1,
             1
           ],
-          "layer": 131,
+          "layer": 133,
           "anchor": "center"
         }
       },
@@ -981,7 +1042,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 132,
+          "layer": 134,
           "anchor": "center"
         }
       },
@@ -1004,7 +1065,7 @@
             1,
             1
           ],
-          "layer": 133,
+          "layer": 135,
           "anchor": "center"
         }
       },
@@ -1027,7 +1088,7 @@
             1,
             1
           ],
-          "layer": 134,
+          "layer": 136,
           "anchor": "center"
         }
       },
@@ -1050,7 +1111,7 @@
             1,
             1
           ],
-          "layer": 135,
+          "layer": 137,
           "anchor": "center"
         }
       },
@@ -1073,7 +1134,7 @@
             1,
             1
           ],
-          "layer": 136,
+          "layer": 138,
           "anchor": "center"
         }
       },
@@ -1096,7 +1157,7 @@
             1,
             1
           ],
-          "layer": 137,
+          "layer": 139,
           "anchor": "center"
         }
       },
@@ -1119,7 +1180,53 @@
             1,
             1
           ],
-          "layer": 138,
+          "layer": 140,
+          "anchor": "center"
+        }
+      },
+      "parent": "plate"
+    },
+    {
+      "id": "fish-6",
+      "name": "fish-6",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "fish"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/fish-6.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 141,
+          "anchor": "center"
+        }
+      },
+      "parent": "plate"
+    },
+    {
+      "id": "fish-7",
+      "name": "fish-7",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "fish"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/fish-7.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 142,
           "anchor": "center"
         }
       },
@@ -1144,7 +1251,7 @@
             1,
             1
           ],
-          "layer": 139,
+          "layer": 143,
           "anchor": "center"
         }
       },
@@ -1169,7 +1276,7 @@
             1,
             1
           ],
-          "layer": 140,
+          "layer": 144,
           "anchor": "center"
         }
       },
@@ -1201,7 +1308,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 141,
+          "layer": 145,
           "anchor": "center"
         }
       },
@@ -1234,7 +1341,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 142,
+          "layer": 146,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1262,7 +1369,7 @@
             1,
             1
           ],
-          "layer": 143,
+          "layer": 147,
           "anchor": "center"
         }
       },
@@ -1295,7 +1402,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 144,
+          "layer": 148,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1323,7 +1430,7 @@
             1,
             1
           ],
-          "layer": 145,
+          "layer": 149,
           "anchor": "center"
         }
       },
@@ -1356,7 +1463,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 146,
+          "layer": 150,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1385,7 +1492,7 @@
             1,
             1
           ],
-          "layer": 147,
+          "layer": 151,
           "anchor": "center"
         }
       },
@@ -1418,7 +1525,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 148,
+          "layer": 152,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1447,7 +1554,7 @@
             1,
             1
           ],
-          "layer": 149,
+          "layer": 153,
           "anchor": "center"
         }
       },
@@ -1480,7 +1587,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 150,
+          "layer": 154,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1500,7 +1607,7 @@
           ]
         },
         "sindri.ui.text": {
-          "text": "Back to lake",
+          "text": "Back to fishing",
           "font": "fonts/AlegreyaSans-Bold.ttf",
           "font_size": 0.04,
           "color": [
@@ -1509,7 +1616,7 @@
             1,
             1
           ],
-          "layer": 151,
+          "layer": 155,
           "anchor": "center"
         }
       },

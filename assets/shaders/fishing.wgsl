@@ -10,13 +10,17 @@ fn sprite_shader(input:SpriteShaderInput)->vec4f{
     let action=input.params.z;
     let idle=action < -2.;
     let pull=select(max(0.,-action),0.,idle);
-    let arc=max(0.,action);
+    let flight=clamp(action-1.,0.,1.);
+    let arc=4.*flight*(1.-flight);
     let shore=vec2f(input.params.x*aspect,input.params.y);
     let floatPos=shore-vec2f(0.,arc*.23+.003*sin(4.*t));
     let x0=aspect*.50+min(.36,.38*aspect);
     let tip=vec2f(.56*aspect+.016*sin(1.37*t)+arc*.14,.386+.008*sin(t*1.83)+pull*.17-arc*.24);
     var c=vec4f(0);
-    let delta=p-shore;
+    // Project from the water plane. Keep a minimum size for distant bites.
+    let projected=clamp(.44+2.15*(shore.y-.406),.48,1.32);
+    let scale=select(projected,mix(1.32,projected,flight),idle || action>0.);
+    let delta=(p-shore)/scale;
     // Concentric surface waves and beads of spray.
     for(var i=0;i<3;i++){
         let age=fract(t*(.55+pull)+f32(i)/3.);
@@ -34,7 +38,7 @@ fn sprite_shader(input:SpriteShaderInput)->vec4f{
     let along=clamp(dot(p-tip,line)/max(.0001,dot(line,line)),0.,1.);
     let string=tip+line*along+vec2f(-.004*(1.-pull)*sin(along*3.14159),0.);
     if length(p-string)<.00105 {c=vec4f(1,.93,.69,.84);}
-    let local=p-ball;
+    let local=(p-ball)/scale;
     if abs(local.x)<.0021 && local.y>-.04 && local.y<.004 {c=vec4f(.98,.087,.023,1);}
     if length(local)<.016 {
         c=vec4f(select(vec3f(.98,.045,.013),vec3f(.98,.92,.69),local.y>0.)*(.72-local.x*16.),1.);
