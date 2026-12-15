@@ -1,0 +1,100 @@
+name: Stillwater CI
+
+# Adapted from Borough. Stillwater builds against one pinned Sindri commit
+# (`.sindri-engine`). The engine's tools are compiled once per pin and cached,
+# so a change to the game alone never waits on an engine build.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stillwater-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  generators:
+    name: Scene is current
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Scene matches its generator
+        run: |
+          python tools/scene.py
+          git diff --exit-code -- assets/lake.scene || {
+            echo "::error::assets/lake.scene is stale: run python3 tools/scene.py"
+            exit 1
+          }
+
+  play:
+    name: Check, play and picture
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out Stillwater
+        uses: actions/checkout@v4
+        with:
+          path: stillwater
+      - name: Read the engine pin
+        id: pin
+        run: echo "sha=$(tr -d '\r\n' < stillwater/.sindri-engine)" >> "$GITHUB_OUTPUT"
+      - name: Restore engine tools for this pin
+        id: tools
+        uses: actions/cache@v4
+        with:
+          path: tools-bin
+          key: sindri-tools-v1-${{ runner.os }}-${{ steps.pin.outputs.sha }}
+      - name: Install Linux libraries (audio, input, software Vulkan)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libudev-dev pkg-config libvulkan1 mesa-vulkan-drivers
+      - name: Check out pinned Sindri
+        if: steps.tools.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: vardirhq/sindri-engine
+          ref: ${{ steps.pin.outputs.sha }}
+          path: sindri-engine
+      - name: Install Rust
+        if: steps.tools.outputs.cache-hit != 'true'
+        uses: dtolnay/rust-toolchain@1.95.0
+      - name: Build sindri and decay-lsp
+        if: steps.tools.outputs.cache-hit != 'true'
+        working-directory: sindri-engine
+        run: |
+          cargo build --release -p sindri-cli -p decay-lsp --bin sindri --bin decay-lsp
+          mkdir -p ../tools-bin
+          cp target/release/sindri target/release/decay-lsp ../tools-bin/
+      - name: Check Decay scripts
+        run: tools-bin/decay-lsp --check stillwater
+      - name: Check the project
+        run: tools-bin/sindri project check stillwater
+      - name: Play the scripted runs
+        run: stillwater/tests/play.sh "$PWD/tools-bin/sindri"
+      - name: Picture the lake
+        if: always()
+        working-directory: stillwater
+        run: |
+          mkdir -p ../shots
+          for size in 1280x720 390x844; do
+            ../tools-bin/sindri render capture --size "$size" --steps 'wait:0.2' --out "../shots/lake-$size.png"
+          done
+      - name: Upload pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stillwater-shots-${{ github.run_id }}
+          path: shots
+          if-no-files-found: warn
