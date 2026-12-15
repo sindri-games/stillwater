@@ -166,9 +166,57 @@
       "components": {
         "weave.style": {
           "classes": [
-            "brand",
-            "glass",
-            "column"
+            "row",
+            "brand"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/teal.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 105,
+          "anchor": "center",
+          "draw": "sliced",
+          "border_scale": 0.001
+        }
+      },
+      "parent": "hud"
+    },
+    {
+      "id": "emblem",
+      "name": "emblem",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "emblem"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/trout.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 106,
+          "anchor": "center"
+        }
+      },
+      "parent": "brand"
+    },
+    {
+      "id": "lettering",
+      "name": "lettering",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "column",
+            "lettering"
           ]
         },
         "sindri.ui.shape": {
@@ -187,11 +235,11 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 105,
+          "layer": 107,
           "anchor": "center"
         }
       },
-      "parent": "hud"
+      "parent": "brand"
     },
     {
       "id": "logo",
@@ -212,11 +260,11 @@
             1,
             1
           ],
-          "layer": 106,
+          "layer": 108,
           "anchor": "center"
         }
       },
-      "parent": "brand"
+      "parent": "lettering"
     },
     {
       "id": "clock",
@@ -237,11 +285,11 @@
             1,
             1
           ],
-          "layer": 107,
+          "layer": 109,
           "anchor": "center"
         }
       },
-      "parent": "brand"
+      "parent": "lettering"
     },
     {
       "id": "tools",
@@ -269,7 +317,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 108,
+          "layer": 110,
           "anchor": "center"
         }
       },
@@ -281,9 +329,60 @@
       "components": {
         "weave.style": {
           "classes": [
+            "row",
+            "tab"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/teal.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 111,
+          "anchor": "center",
+          "draw": "sliced",
+          "border_scale": 0.0006527777777777777
+        },
+        "sindri.ui.button": {
+          "label": "coins"
+        }
+      },
+      "parent": "tools"
+    },
+    {
+      "id": "coins-icon",
+      "name": "coins-icon",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "icon"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/coins.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 112,
+          "anchor": "center"
+        }
+      },
+      "parent": "coins"
+    },
+    {
+      "id": "balance-box",
+      "name": "balance-box",
+      "components": {
+        "weave.style": {
+          "classes": [
             "column",
-            "tab",
-            "bank"
+            "balance-box"
           ]
         },
         "sindri.ui.shape": {
@@ -302,14 +401,11 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 109,
+          "layer": 113,
           "anchor": "center"
-        },
-        "sindri.ui.button": {
-          "label": "coins"
         }
       },
-      "parent": "tools"
+      "parent": "coins"
     },
     {
       "id": "shop-title",
@@ -317,12 +413,12 @@
       "components": {
         "weave.style": {
           "classes": [
-            "shop-title"
+            "tab-label"
           ]
         },
         "sindri.ui.text": {
           "text": "Upgrades",
-          "font": "fonts/AlegreyaSC-Bold.ttf",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
           "font_size": 0.04,
           "color": [
             1,
@@ -330,11 +426,11 @@
             1,
             1
           ],
-          "layer": 110,
+          "layer": 114,
           "anchor": "center"
         }
       },
-      "parent": "coins"
+      "parent": "balance-box"
     },
     {
       "id": "coins-text",
@@ -355,11 +451,11 @@
             1,
             1
           ],
-          "layer": 111,
+          "layer": 115,
           "anchor": "center"
         }
       },
-      "parent": "coins"
+      "parent": "balance-box"
     },
     {
       "id": "journal",
@@ -367,29 +463,22 @@
       "components": {
         "weave.style": {
           "classes": [
-            "glass",
-            "tab",
-            "row"
+            "row",
+            "tab"
           ]
         },
-        "sindri.ui.shape": {
-          "kind": "rect",
-          "fill": [
-            0,
-            0,
-            0,
-            0
+        "sindri.ui.image": {
+          "texture": "art/ui/teal.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
           ],
-          "stroke": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "stroke_width": 0.0,
-          "corner_radius": 0.0,
-          "layer": 112,
-          "anchor": "center"
+          "layer": 116,
+          "anchor": "center",
+          "draw": "sliced",
+          "border_scale": 0.0006527777777777777
         },
         "sindri.ui.button": {
           "label": "journal"
@@ -398,12 +487,35 @@
       "parent": "tools"
     },
     {
+      "id": "journal-icon",
+      "name": "journal-icon",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "icon"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/journal.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 117,
+          "anchor": "center"
+        }
+      },
+      "parent": "journal"
+    },
+    {
       "id": "journal-text",
       "name": "journal-text",
       "components": {
         "weave.style": {
           "classes": [
-            "tab-text"
+            "tab-label"
           ]
         },
         "sindri.ui.text": {
@@ -416,7 +528,7 @@
             1,
             1
           ],
-          "layer": 113,
+          "layer": 118,
           "anchor": "center"
         }
       },
@@ -428,29 +540,22 @@
       "components": {
         "weave.style": {
           "classes": [
-            "glass",
-            "tab",
-            "row"
+            "row",
+            "tab"
           ]
         },
-        "sindri.ui.shape": {
-          "kind": "rect",
-          "fill": [
-            0,
-            0,
-            0,
-            0
+        "sindri.ui.image": {
+          "texture": "art/ui/teal.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
           ],
-          "stroke": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "stroke_width": 0.0,
-          "corner_radius": 0.0,
-          "layer": 114,
-          "anchor": "center"
+          "layer": 119,
+          "anchor": "center",
+          "draw": "sliced",
+          "border_scale": 0.0006527777777777777
         },
         "sindri.ui.button": {
           "label": "tackle"
@@ -459,12 +564,35 @@
       "parent": "tools"
     },
     {
+      "id": "tackle-icon",
+      "name": "tackle-icon",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "icon"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/tackle.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 120,
+          "anchor": "center"
+        }
+      },
+      "parent": "tackle"
+    },
+    {
       "id": "tackle-text",
       "name": "tackle-text",
       "components": {
         "weave.style": {
           "classes": [
-            "tab-text"
+            "tab-label"
           ]
         },
         "sindri.ui.text": {
@@ -477,7 +605,7 @@
             1,
             1
           ],
-          "layer": 115,
+          "layer": 121,
           "anchor": "center"
         }
       },
@@ -510,7 +638,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 116,
+          "layer": 122,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -518,6 +646,29 @@
         }
       },
       "parent": "hud"
+    },
+    {
+      "id": "compass",
+      "name": "compass",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "compass"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/compass.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 123,
+          "anchor": "center"
+        }
+      },
+      "parent": "travel"
     },
     {
       "id": "destination",
@@ -538,7 +689,7 @@
             1,
             1
           ],
-          "layer": 117,
+          "layer": 124,
           "anchor": "center"
         }
       },
@@ -571,7 +722,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 118,
+          "layer": 125,
           "anchor": "center"
         }
       },
@@ -596,7 +747,7 @@
             1,
             1
           ],
-          "layer": 119,
+          "layer": 126,
           "anchor": "center"
         }
       },
@@ -628,7 +779,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 120,
+          "layer": 127,
           "anchor": "center"
         }
       },
@@ -661,7 +812,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 121,
+          "layer": 128,
           "anchor": "center"
         }
       },
@@ -686,7 +837,7 @@
             1,
             1
           ],
-          "layer": 122,
+          "layer": 129,
           "anchor": "center"
         }
       },
@@ -702,30 +853,47 @@
             "gold"
           ]
         },
-        "sindri.ui.shape": {
-          "kind": "rect",
-          "fill": [
-            0,
-            0,
-            0,
-            0
+        "sindri.ui.image": {
+          "texture": "art/ui/amber.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
           ],
-          "stroke": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "stroke_width": 0.0,
-          "corner_radius": 0.0,
-          "layer": 123,
-          "anchor": "center"
+          "layer": 130,
+          "anchor": "center",
+          "draw": "sliced",
+          "border_scale": 0.0008888888888888889
         },
         "sindri.ui.button": {
           "label": "cast"
         }
       },
       "parent": "control"
+    },
+    {
+      "id": "float-icon",
+      "name": "float-icon",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "cast-icon"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/bobber.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 131,
+          "anchor": "center"
+        }
+      },
+      "parent": "cast"
     },
     {
       "id": "verb",
@@ -746,7 +914,7 @@
             1,
             1
           ],
-          "layer": 124,
+          "layer": 132,
           "anchor": "center"
         }
       },
@@ -758,29 +926,22 @@
       "components": {
         "weave.style": {
           "classes": [
-            "glass",
             "column",
             "meters"
           ]
         },
-        "sindri.ui.shape": {
-          "kind": "rect",
-          "fill": [
-            0,
-            0,
-            0,
-            0
+        "sindri.ui.image": {
+          "texture": "art/ui/teal.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
           ],
-          "stroke": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "stroke_width": 0.0,
-          "corner_radius": 0.0,
-          "layer": 125,
-          "anchor": "center"
+          "layer": 133,
+          "anchor": "center",
+          "draw": "sliced",
+          "border_scale": 0.0005833333333333333
         }
       },
       "parent": "hud"
@@ -811,7 +972,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 126,
+          "layer": 134,
           "anchor": "center"
         }
       },
@@ -836,7 +997,7 @@
             1,
             1
           ],
-          "layer": 127,
+          "layer": 135,
           "anchor": "center"
         }
       },
@@ -868,7 +1029,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 128,
+          "layer": 136,
           "anchor": "center"
         }
       },
@@ -892,7 +1053,7 @@
             1,
             1
           ],
-          "layer": 129,
+          "layer": 137,
           "anchor": "center",
           "fill": {
             "amount": 0.5,
@@ -928,7 +1089,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 130,
+          "layer": 138,
           "anchor": "center"
         }
       },
@@ -953,7 +1114,7 @@
             1,
             1
           ],
-          "layer": 131,
+          "layer": 139,
           "anchor": "center"
         }
       },
@@ -985,7 +1146,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 132,
+          "layer": 140,
           "anchor": "center"
         }
       },
@@ -1009,7 +1170,7 @@
             1,
             1
           ],
-          "layer": 133,
+          "layer": 141,
           "anchor": "center",
           "fill": {
             "amount": 0.5,
@@ -1020,13 +1181,12 @@
       "parent": "tension-track"
     },
     {
-      "id": "modal",
-      "name": "modal",
+      "id": "shade",
+      "name": "shade",
       "components": {
         "weave.style": {
           "classes": [
-            "column",
-            "modal"
+            "shade"
           ]
         },
         "sindri.ui.shape": {
@@ -1045,11 +1205,60 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 134,
+          "layer": 142,
           "anchor": "center"
         }
       },
       "parent": "hud"
+    },
+    {
+      "id": "modal",
+      "name": "modal",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "column",
+            "modal"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/teal.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 143,
+          "anchor": "center",
+          "draw": "sliced",
+          "border_scale": 0.0017222222222222222
+        }
+      },
+      "parent": "hud"
+    },
+    {
+      "id": "gear-art",
+      "name": "gear-art",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "gear-art"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/reel.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 144,
+          "anchor": "center"
+        }
+      },
+      "parent": "modal"
     },
     {
       "id": "eyebrow",
@@ -1070,7 +1279,7 @@
             1,
             1
           ],
-          "layer": 135,
+          "layer": 145,
           "anchor": "center"
         }
       },
@@ -1096,7 +1305,7 @@
             1,
             1
           ],
-          "layer": 136,
+          "layer": 146,
           "anchor": "center"
         }
       },
@@ -1112,24 +1321,18 @@
             "row"
           ]
         },
-        "sindri.ui.shape": {
-          "kind": "rect",
-          "fill": [
-            0,
-            0,
-            0,
-            0
+        "sindri.ui.image": {
+          "texture": "art/ui/paper.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
           ],
-          "stroke": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "stroke_width": 0.0,
-          "corner_radius": 0.0,
-          "layer": 137,
-          "anchor": "center"
+          "layer": 147,
+          "anchor": "center",
+          "draw": "sliced",
+          "border_scale": 0.0009444444444444445
         }
       },
       "parent": "modal"
@@ -1151,7 +1354,7 @@
             1,
             1
           ],
-          "layer": 138,
+          "layer": 148,
           "anchor": "center"
         }
       },
@@ -1174,7 +1377,7 @@
             1,
             1
           ],
-          "layer": 139,
+          "layer": 149,
           "anchor": "center"
         }
       },
@@ -1197,7 +1400,7 @@
             1,
             1
           ],
-          "layer": 140,
+          "layer": 150,
           "anchor": "center"
         }
       },
@@ -1220,7 +1423,7 @@
             1,
             1
           ],
-          "layer": 141,
+          "layer": 151,
           "anchor": "center"
         }
       },
@@ -1243,7 +1446,7 @@
             1,
             1
           ],
-          "layer": 142,
+          "layer": 152,
           "anchor": "center"
         }
       },
@@ -1266,7 +1469,7 @@
             1,
             1
           ],
-          "layer": 143,
+          "layer": 153,
           "anchor": "center"
         }
       },
@@ -1289,7 +1492,7 @@
             1,
             1
           ],
-          "layer": 144,
+          "layer": 154,
           "anchor": "center"
         }
       },
@@ -1312,7 +1515,7 @@
             1,
             1
           ],
-          "layer": 145,
+          "layer": 155,
           "anchor": "center"
         }
       },
@@ -1337,7 +1540,7 @@
             1,
             1
           ],
-          "layer": 146,
+          "layer": 156,
           "anchor": "center"
         }
       },
@@ -1362,7 +1565,7 @@
             1,
             1
           ],
-          "layer": 147,
+          "layer": 157,
           "anchor": "center"
         }
       },
@@ -1394,7 +1597,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 148,
+          "layer": 158,
           "anchor": "center"
         }
       },
@@ -1427,7 +1630,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 149,
+          "layer": 159,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1455,7 +1658,7 @@
             1,
             1
           ],
-          "layer": 150,
+          "layer": 160,
           "anchor": "center"
         }
       },
@@ -1488,7 +1691,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 151,
+          "layer": 161,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1516,7 +1719,7 @@
             1,
             1
           ],
-          "layer": 152,
+          "layer": 162,
           "anchor": "center"
         }
       },
@@ -1533,24 +1736,18 @@
             "smaller"
           ]
         },
-        "sindri.ui.shape": {
-          "kind": "rect",
-          "fill": [
-            0,
-            0,
-            0,
-            0
+        "sindri.ui.image": {
+          "texture": "art/ui/amber.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
           ],
-          "stroke": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "stroke_width": 0.0,
-          "corner_radius": 0.0,
-          "layer": 153,
-          "anchor": "center"
+          "layer": 163,
+          "anchor": "center",
+          "draw": "sliced",
+          "border_scale": 0.0006666666666666666
         },
         "sindri.ui.button": {
           "label": "upgrade"
@@ -1578,7 +1775,7 @@
             1,
             1
           ],
-          "layer": 154,
+          "layer": 164,
           "anchor": "center"
         }
       },
@@ -1595,24 +1792,18 @@
             "smaller"
           ]
         },
-        "sindri.ui.shape": {
-          "kind": "rect",
-          "fill": [
-            0,
-            0,
-            0,
-            0
+        "sindri.ui.image": {
+          "texture": "art/ui/amber.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
           ],
-          "stroke": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "stroke_width": 0.0,
-          "corner_radius": 0.0,
-          "layer": 155,
-          "anchor": "center"
+          "layer": 165,
+          "anchor": "center",
+          "draw": "sliced",
+          "border_scale": 0.0006666666666666666
         },
         "sindri.ui.button": {
           "label": "sound"
@@ -1640,7 +1831,7 @@
             1,
             1
           ],
-          "layer": 156,
+          "layer": 166,
           "anchor": "center"
         }
       },
@@ -1657,24 +1848,18 @@
             "smaller"
           ]
         },
-        "sindri.ui.shape": {
-          "kind": "rect",
-          "fill": [
-            0,
-            0,
-            0,
-            0
+        "sindri.ui.image": {
+          "texture": "art/ui/amber.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
           ],
-          "stroke": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "stroke_width": 0.0,
-          "corner_radius": 0.0,
-          "layer": 157,
-          "anchor": "center"
+          "layer": 167,
+          "anchor": "center",
+          "draw": "sliced",
+          "border_scale": 0.0006666666666666666
         },
         "sindri.ui.button": {
           "label": "close"
@@ -1702,7 +1887,7 @@
             1,
             1
           ],
-          "layer": 158,
+          "layer": 168,
           "anchor": "center"
         }
       },
@@ -1718,24 +1903,18 @@
             "market"
           ]
         },
-        "sindri.ui.shape": {
-          "kind": "rect",
-          "fill": [
-            0,
-            0,
-            0,
-            0
+        "sindri.ui.image": {
+          "texture": "art/ui/teal.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
           ],
-          "stroke": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "stroke_width": 0.0,
-          "corner_radius": 0.0,
-          "layer": 159,
-          "anchor": "center"
+          "layer": 169,
+          "anchor": "center",
+          "draw": "sliced",
+          "border_scale": 0.0016666666666666666
         }
       },
       "parent": "hud"
@@ -1759,7 +1938,7 @@
             1,
             1
           ],
-          "layer": 160,
+          "layer": 170,
           "anchor": "center"
         }
       },
@@ -1791,7 +1970,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 161,
+          "layer": 171,
           "anchor": "center"
         }
       },
@@ -1823,7 +2002,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 162,
+          "layer": 172,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1851,7 +2030,7 @@
             1,
             1
           ],
-          "layer": 163,
+          "layer": 173,
           "anchor": "center"
         }
       },
@@ -1877,7 +2056,7 @@
             1,
             1
           ],
-          "layer": 164,
+          "layer": 174,
           "anchor": "center"
         }
       },
@@ -1909,7 +2088,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 165,
+          "layer": 175,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1937,7 +2116,7 @@
             1,
             1
           ],
-          "layer": 166,
+          "layer": 176,
           "anchor": "center"
         }
       },
@@ -1962,7 +2141,7 @@
             1,
             1
           ],
-          "layer": 167,
+          "layer": 177,
           "anchor": "center"
         }
       },
@@ -1994,7 +2173,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 168,
+          "layer": 178,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -2002,6 +2181,236 @@
         }
       },
       "parent": "market"
+    },
+    {
+      "id": "item-0",
+      "name": "item-0",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-0.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 179,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy0"
+    },
+    {
+      "id": "item-4",
+      "name": "item-4",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-4.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 180,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy0"
+    },
+    {
+      "id": "item-8",
+      "name": "item-8",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-8.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 181,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy0"
+    },
+    {
+      "id": "item-12",
+      "name": "item-12",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-12.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 182,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy0"
+    },
+    {
+      "id": "item-16",
+      "name": "item-16",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-16.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 183,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy0"
+    },
+    {
+      "id": "item-20",
+      "name": "item-20",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-20.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 184,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy0"
+    },
+    {
+      "id": "item-24",
+      "name": "item-24",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-24.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 185,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy0"
+    },
+    {
+      "id": "item-28",
+      "name": "item-28",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-28.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 186,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy0"
+    },
+    {
+      "id": "item-32",
+      "name": "item-32",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-32.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 187,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy0"
+    },
+    {
+      "id": "item-36",
+      "name": "item-36",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-36.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 188,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy0"
     },
     {
       "id": "buy0-info",
@@ -2029,7 +2438,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 169,
+          "layer": 189,
           "anchor": "center"
         }
       },
@@ -2054,7 +2463,7 @@
             1,
             1
           ],
-          "layer": 170,
+          "layer": 190,
           "anchor": "center"
         }
       },
@@ -2079,7 +2488,7 @@
             1,
             1
           ],
-          "layer": 171,
+          "layer": 191,
           "anchor": "center"
         }
       },
@@ -2111,7 +2520,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 172,
+          "layer": 192,
           "anchor": "center"
         }
       },
@@ -2136,7 +2545,7 @@
             1,
             1
           ],
-          "layer": 173,
+          "layer": 193,
           "anchor": "center"
         }
       },
@@ -2161,7 +2570,7 @@
             1,
             1
           ],
-          "layer": 174,
+          "layer": 194,
           "anchor": "center"
         }
       },
@@ -2193,7 +2602,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 175,
+          "layer": 195,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -2201,6 +2610,236 @@
         }
       },
       "parent": "market"
+    },
+    {
+      "id": "item-1",
+      "name": "item-1",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-1.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 196,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy1"
+    },
+    {
+      "id": "item-5",
+      "name": "item-5",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-5.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 197,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy1"
+    },
+    {
+      "id": "item-9",
+      "name": "item-9",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-9.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 198,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy1"
+    },
+    {
+      "id": "item-13",
+      "name": "item-13",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-13.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 199,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy1"
+    },
+    {
+      "id": "item-17",
+      "name": "item-17",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-17.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 200,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy1"
+    },
+    {
+      "id": "item-21",
+      "name": "item-21",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-21.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 201,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy1"
+    },
+    {
+      "id": "item-25",
+      "name": "item-25",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-25.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 202,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy1"
+    },
+    {
+      "id": "item-29",
+      "name": "item-29",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-29.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 203,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy1"
+    },
+    {
+      "id": "item-33",
+      "name": "item-33",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-33.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 204,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy1"
+    },
+    {
+      "id": "item-37",
+      "name": "item-37",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-37.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 205,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy1"
     },
     {
       "id": "buy1-info",
@@ -2228,7 +2867,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 176,
+          "layer": 206,
           "anchor": "center"
         }
       },
@@ -2253,7 +2892,7 @@
             1,
             1
           ],
-          "layer": 177,
+          "layer": 207,
           "anchor": "center"
         }
       },
@@ -2278,7 +2917,7 @@
             1,
             1
           ],
-          "layer": 178,
+          "layer": 208,
           "anchor": "center"
         }
       },
@@ -2310,7 +2949,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 179,
+          "layer": 209,
           "anchor": "center"
         }
       },
@@ -2335,7 +2974,7 @@
             1,
             1
           ],
-          "layer": 180,
+          "layer": 210,
           "anchor": "center"
         }
       },
@@ -2360,7 +2999,7 @@
             1,
             1
           ],
-          "layer": 181,
+          "layer": 211,
           "anchor": "center"
         }
       },
@@ -2392,7 +3031,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 182,
+          "layer": 212,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -2400,6 +3039,236 @@
         }
       },
       "parent": "market"
+    },
+    {
+      "id": "item-2",
+      "name": "item-2",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-2.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 213,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy2"
+    },
+    {
+      "id": "item-6",
+      "name": "item-6",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-6.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 214,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy2"
+    },
+    {
+      "id": "item-10",
+      "name": "item-10",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-10.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 215,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy2"
+    },
+    {
+      "id": "item-14",
+      "name": "item-14",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-14.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 216,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy2"
+    },
+    {
+      "id": "item-18",
+      "name": "item-18",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-18.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 217,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy2"
+    },
+    {
+      "id": "item-22",
+      "name": "item-22",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-22.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 218,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy2"
+    },
+    {
+      "id": "item-26",
+      "name": "item-26",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-26.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 219,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy2"
+    },
+    {
+      "id": "item-30",
+      "name": "item-30",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-30.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 220,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy2"
+    },
+    {
+      "id": "item-34",
+      "name": "item-34",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-34.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 221,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy2"
+    },
+    {
+      "id": "item-38",
+      "name": "item-38",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-38.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 222,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy2"
     },
     {
       "id": "buy2-info",
@@ -2427,7 +3296,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 183,
+          "layer": 223,
           "anchor": "center"
         }
       },
@@ -2452,7 +3321,7 @@
             1,
             1
           ],
-          "layer": 184,
+          "layer": 224,
           "anchor": "center"
         }
       },
@@ -2477,7 +3346,7 @@
             1,
             1
           ],
-          "layer": 185,
+          "layer": 225,
           "anchor": "center"
         }
       },
@@ -2509,7 +3378,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 186,
+          "layer": 226,
           "anchor": "center"
         }
       },
@@ -2534,7 +3403,7 @@
             1,
             1
           ],
-          "layer": 187,
+          "layer": 227,
           "anchor": "center"
         }
       },
@@ -2559,7 +3428,7 @@
             1,
             1
           ],
-          "layer": 188,
+          "layer": 228,
           "anchor": "center"
         }
       },
@@ -2591,7 +3460,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 189,
+          "layer": 229,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -2599,6 +3468,236 @@
         }
       },
       "parent": "market"
+    },
+    {
+      "id": "item-3",
+      "name": "item-3",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-3.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 230,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy3"
+    },
+    {
+      "id": "item-7",
+      "name": "item-7",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-7.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 231,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy3"
+    },
+    {
+      "id": "item-11",
+      "name": "item-11",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-11.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 232,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy3"
+    },
+    {
+      "id": "item-15",
+      "name": "item-15",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-15.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 233,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy3"
+    },
+    {
+      "id": "item-19",
+      "name": "item-19",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-19.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 234,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy3"
+    },
+    {
+      "id": "item-23",
+      "name": "item-23",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-23.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 235,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy3"
+    },
+    {
+      "id": "item-27",
+      "name": "item-27",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-27.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 236,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy3"
+    },
+    {
+      "id": "item-31",
+      "name": "item-31",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-31.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 237,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy3"
+    },
+    {
+      "id": "item-35",
+      "name": "item-35",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-35.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 238,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy3"
+    },
+    {
+      "id": "item-39",
+      "name": "item-39",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "merch"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/ui/item-39.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 239,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy3"
     },
     {
       "id": "buy3-info",
@@ -2626,7 +3725,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 190,
+          "layer": 240,
           "anchor": "center"
         }
       },
@@ -2651,7 +3750,7 @@
             1,
             1
           ],
-          "layer": 191,
+          "layer": 241,
           "anchor": "center"
         }
       },
@@ -2676,7 +3775,7 @@
             1,
             1
           ],
-          "layer": 192,
+          "layer": 242,
           "anchor": "center"
         }
       },
@@ -2708,7 +3807,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 193,
+          "layer": 243,
           "anchor": "center"
         }
       },
@@ -2733,7 +3832,7 @@
             1,
             1
           ],
-          "layer": 194,
+          "layer": 244,
           "anchor": "center"
         }
       },
@@ -2758,7 +3857,7 @@
             1,
             1
           ],
-          "layer": 195,
+          "layer": 245,
           "anchor": "center"
         }
       },
@@ -2790,7 +3889,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 196,
+          "layer": 246,
           "anchor": "center"
         }
       },
@@ -2823,7 +3922,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 197,
+          "layer": 247,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -2851,7 +3950,7 @@
             1,
             1
           ],
-          "layer": 198,
+          "layer": 248,
           "anchor": "center"
         }
       },
@@ -2868,24 +3967,18 @@
             "haul"
           ]
         },
-        "sindri.ui.shape": {
-          "kind": "rect",
-          "fill": [
-            0,
-            0,
-            0,
-            0
+        "sindri.ui.image": {
+          "texture": "art/ui/amber.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
           ],
-          "stroke": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "stroke_width": 0.0,
-          "corner_radius": 0.0,
-          "layer": 199,
-          "anchor": "center"
+          "layer": 249,
+          "anchor": "center",
+          "draw": "sliced",
+          "border_scale": 0.0005277777777777778
         },
         "sindri.ui.button": {
           "label": "haul"
@@ -2912,7 +4005,7 @@
             1,
             1
           ],
-          "layer": 200,
+          "layer": 250,
           "anchor": "center"
         }
       },
@@ -2945,7 +4038,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 201,
+          "layer": 251,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -2973,7 +4066,7 @@
             1,
             1
           ],
-          "layer": 202,
+          "layer": 252,
           "anchor": "center"
         }
       },

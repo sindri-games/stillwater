@@ -2,22 +2,35 @@
 .row, .column { display: flex; justify-content: center; align-items: center; gap: 8px; }
 .row { direction: row; }
 .column { direction: column; }
-.glass { background: #0a2939e8; border: 1px solid #efd596b8; border-radius: 22px; box-shadow: 0px 3px 0px #0a1b2e44; }
-.brand { anchor: top_left; x: 138px; y: -64px; width: 228px; height: 86px; gap: 0px; }
-.title { width: 210px; height: 40px; font-size: 35px; line-height: 40px; color: #ffdf98; }
-.caption { width: 208px; height: 22px; font-size: 15px; line-height: 20px; }
-.tools { anchor: top_right; x: -178px; y: -49px; width: 310px; height: 52px; }
-.tab { width: 96px; height: 47px; }
-.tab:hover { background: #24505a; }
-.tab-text { width: 94px; height: 24px; line-height: 22px; }
-#coins-text { color: #ffda88; }
+.glass { background: #06292eed; border: 1px solid #fee2a488; border-radius: 13px; box-shadow: 0px 2px 0px #04141a55; }
+.brand { anchor: top_left; x: 156px; y: -64px; width: 280px; height: 91px; gap: 2px; }
+.emblem { width: 72px; height: 72px; }
+.lettering { width: 175px; height: 66px; gap: 0px; }
+.title { width: 178px; height: 39px; font-size: 34px; line-height: 38px; color: #ffdc8f; }
+.caption { width: 178px; height: 20px; font-size: 15px; line-height: 19px; }
+.tools { anchor: top_right; x: -222px; y: -52px; width: 416px; height: 68px; gap: 6px; }
+.tab { width: 123px; height: 64px; gap: 1px; }
+#coins { width: 145px; }
+.tab:hover, .gold:hover, .haul:hover { tint: #fff1bc; }
+.tab:active, .gold:active, .haul:active { tint: #dbb57a; }
+.icon { width: 43px; height: 43px; }
+.tab-label { width: 62px; height: 23px; font-size: 18px; line-height: 22px; }
+#shop-title { width: 78px; }
+.balance-box { width: 78px; height: 46px; gap: 0px; }
+.balance { width: 83px; height: 17px; font-size: 14px; color: #ffda88; }
+.tab-text { width: 92px; height: 22px; }
+.travel { anchor: top_left; x: 117px; y: -138px; width: 201px; height: 41px; gap: 4px; }
+.compass { width: 32px; height: 32px; }
+.travel:hover { background: #205055; }
+.destination { width: 143px; height: 22px; line-height: 21px; color: #a9f3da; }
+.status { anchor: top_right; x: -131px; y: -109px; width: 224px; height: 34px; }
+.income { width: 215px; height: 21px; font-size: 16px; color: #baffdf; }
 .control { anchor: bottom; y: 92px; height: 123px; width: min(96vw,410px); gap: 12px; }
 .hint { width: auto; height: 37px; padding: 0px 17px; }
 .hint-text { width: auto; height: 24px; line-height: 22px; font-size: 16px; }
-.gold { width: 208px; height: 61px; border-radius: 31px; background: #ffca6b; border: 2px solid #ffeab3; box-shadow: 0px 5px 0px #954820; }
-.gold:hover { background: #ffdc88; }
-.gold:active { background: #ffaf42; }
-.action { width: 200px; height: 34px; line-height: 34px; font-size: 27px; color: #442719; }
+.gold { width: 247px; height: 71px; gap: 0px; }
+.cast-icon { width: 53px; height: 53px; }
+.action { width: 145px; height: 35px; line-height: 34px; font-size: 27px; color: #462211; }
 .meters { anchor: top; y: -61px; width: 276px; height: 68px; gap: 2px; }
 .meter { height: 24px; width: 250px; }
 .metric { width: 62px; height: 23px; font-size: 15px; }
@@ -26,11 +39,12 @@
 .reeled { tint: #70e7b3; }
 .tension { tint: #ffb853; }
 .tension.danger { tint: #ff5646; }
-.modal { anchor: center; width: min(94vw,396px); height: min(96vh,456px); background: #102f3bf7;
-    border: 2px solid #f1cf85; border-radius: 28px; box-shadow: 0px 6px 0px #081b2848; gap: 10px; }
+.shade { width: 100vw; height: 100vh; background: #02132478; }
+.modal { anchor: center; width: min(96vw,422px); height: min(97vh,482px); gap: 10px; }
+.gear-art { width: 95px; height: 95px; }
 .eyebrow { width: 290px; height: 21px; font-size: 16px; color: #a9e8dd; }
 .fish-title { width: 292px; height: 42px; font-size: 30px; }
-.plate { width: 268px; height: 150px; background: #f2e4c1; border: 2px solid #f1cf85; border-radius: 20px; }
+.plate { width: 292px; height: 163px; }
 .fish { width: 232px; height: 138px; tint: #ffffff; }
 .fish.hidden { tint: #2b3f48; }
 .detail { width: 300px; height: 24px; font-size: 17px; }
@@ -38,18 +52,34 @@
 .page { width: 111px; height: 45px; }
 .page:hover { background: #305863; }
 .smaller { width: 220px; height: 46px; }
-.smaller-text { font-size: 21px; }
-@media (max-width: 610px) {
-    .brand { x: 90px; y: -44px; width: 158px; height: 65px; }
-    .title { font-size: 25px; height: 29px; line-height: 29px; width: 150px; }
+.smaller-text { width: 200px; font-size: 20px; }
+@media (max-width: 760px) {
+    .brand { x: 100px; y: -44px; width: 186px; height: 70px; gap: 0px; }
+    .lettering { width: 127px; height: 49px; }
+    .emblem { width: 40px; height: 40px; }
+    .title { font-size: 24px; height: 29px; line-height: 29px; width: 131px; }
     .fish-title { width: 290px; }
-    .caption { width: 155px; font-size: 12px; height: 18px; line-height: 17px; }
-    .tools { anchor: top_right; x: -62px; y: -90px; width: 103px; height: 162px; direction: column; gap: 5px; }
+    .caption { width: 130px; font-size: 12px; height: 18px; line-height: 17px; }
+    .tools { x: -71px; y: -91px; width: 128px; height: 166px; direction: column; gap: 4px; }
+    .tab, #coins { width: 124px; height: 52px; }
+    .icon { width: 35px; height: 35px; }
+    .tab-label { font-size: 16px; height: 19px; }
+    .balance-box, #shop-title { width: 67px; }
+    .balance { font-size: 12px; width: 73px; }
+    .travel { x: 100px; y: -105px; width: 175px; height: 38px; }
+    .destination { width: 127px; font-size: 15px; }
+    .compass { width: 28px; height: 28px; }
+    .status { anchor: top_left; x: 100px; y: -146px; width: 175px; }
+    .income { width: 165px; font-size: 13px; }
     .hint-text { font-size: 14px; }
     .hint { padding: 0px 10px; }
 }
 @media (max-height: 510px) {
-    .modal { gap: 4px; }
+    .modal { gap: 3px; }
+    .gear-art { width: 52px; height: 52px; }
+    .smaller { height: 39px; }
+    .cast-icon { width: 39px; height: 39px; }
+    .travel { y: -109px; }
     .plate { width: 150px; height: 80px; }
     .fish { width: 123px; height: 72px; }
     .control { y: 59px; gap: 6px; height: 108px; }
@@ -58,8 +88,8 @@
     .hint { height: 32px; }
     .brand { y: -46px; height: 75px; }
 }
-@media (max-width: 950px) and (min-height: 511px) {
-    .meters { y: -151px; }
+@media (max-width: 1150px) and (min-height: 511px) {
+    .meters { y: -145px; }
 }
 @media (max-width: 610px) and (min-height: 511px) {
     .meters { y: -221px; }
@@ -70,53 +100,38 @@
     .track, .fill { width: 127px; }
 }
 
-.travel { anchor: top_left; x: 138px; y: -138px; width: 180px; height: 42px; }
-.travel:hover { background: #24505a; }
-.destination { width: 166px; height: 24px; line-height: 22px; color: #85f3ef; }
-@media (max-width: 610px) {
-    .travel { x: 90px; y: -106px; width: 158px; }
-    .destination { width: 152px; font-size: 15px; }
-}
-@media (max-height: 510px) {
-    .travel { y: -110px; height: 36px; }
-}
-
-.bank { background: #114944; border: 2px solid #72ddba; border-radius: 17px; gap: 0px; }
-.bank:hover { background: #207968; }
-.shop-title { font-size: 17px; height: 20px; width: 95px; }
-.balance { font-size: 14px; height: 17px; width: 95px; }
-.status { anchor: top_right; x: -178px; y: -101px; width: 265px; height: 33px; }
-.income { width: 260px; height: 20px; font-size: 15px; color: #baffdf; }
-.market { anchor: center; width: min(98vw,414px); height: min(98vh,534px); gap: 9px; border-radius: 26px; border: 2px solid #eec585; background: #082330fc; box-shadow: 0px 7px 0px #03142677; }
+.market { anchor: center; width: min(99vw,466px); height: min(99vh,565px); gap: 9px; }
 .ledger { width: 300px; height: 23px; color: #94f5cb; font-size: 18px; }
 .departments, .actions { width: 300px; height: 46px; gap: 7px; }
-.nav { width: 44px; height: 42px; background: #235066; border-radius: 15px; }
+.nav { width: 44px; height: 42px; background: #205354; border: 1px solid #e6c88780; border-radius: 15px; }
 .nav-text { width: 38px; height: 29px; font-size: 24px; color: #ffdf98; }
 .aisle { width: 194px; height: 36px; line-height: 35px; font-size: 25px; }
 .index { width: 304px; height: 19px; font-size: 14px; color: #b3cdd8; }
-.offer { width: min(94vw,380px); height: 76px; background: #133948; border: 1px solid #335366; border-radius: 15px; gap: 4px; }
+.offer { width: min(90vw,411px); height: 78px; background: #0e3135; border: 1px solid #52675b; border-radius: 15px; gap: 4px; }
 .offer.available { background: #134643; border: 1px solid #44997f; }
-.offer:hover, .nav:hover, .shopbtn:hover { background: #286477; }
-.info { width: min(63vw,265px); height: 54px; gap: 3px; }
-.item { width: min(63vw,265px); height: 23px; font-size: 19px; color: #fff1c4; }
-.effect { width: min(63vw,265px); height: 19px; font-size: 15px; color: #afd6de; }
+.offer:hover, .nav:hover, .bulk:hover, .resume:hover { background: #286477; }
+.merch { width: 62px; height: 62px; }
+.info { width: min(49vw,224px); height: 54px; gap: 3px; }
+.item { text-align: left; width: min(49vw,224px); height: 23px; font-size: 19px; color: #fff1c4; }
+.effect { text-align: left; width: min(49vw,224px); height: 19px; font-size: 15px; color: #afd6de; }
 .tag { width: 85px; height: 53px; background: #092431; border-radius: 12px; gap: 0px; }
-.tag.lit { background: #216d57; }
+.tag.lit { background: #198461; }
 .cost { width: 83px; height: 22px; color: #ffdc89; font-size: 18px; }
 .qty { width: 83px; height: 17px; font-size: 13px; }
-.shopbtn { width: 82px; height: 45px; border-radius: 15px; background: #235066; }
+.shopbtn { width: 82px; height: 45px; border-radius: 15px; background: #205354; border: 1px solid #e6c88780; }
 .shoplabel { width: 81px; height: 22px; font-size: 16px; }
-.haul { width: 120px; background: #f9bd5e; }
-.haul:hover { background: #ffdc91; }
-.haul:active { background: #eb9348; }
+.haul { width: 120px;  }
+
 #haul-text { width: 119px; color: #422312; font-size: 18px; }
-@media (max-width: 610px) {
-    .status { anchor: top_left; x: 90px; y: -155px; width: 164px; }
-    .income { width: 160px; font-size: 13px; }
+@media (max-width: 455px) {
+    .merch { width: 45px; height: 45px; }
     .item { font-size: 16px; }
     .effect { font-size: 13px; }
+    .tag, .cost, .qty { width: 70px; }
+    .cost { font-size: 15px; }
 }
-@media (max-height: 540px) {
+@media (max-height: 565px) {
+    .merch { width: 40px; height: 40px; }
     .market { gap: 3px; }
     .offer { height: 49px; }
     .info, .tag { height: 43px; gap: 0px; }
@@ -125,4 +140,25 @@
     .ledger { height: 20px; }
     .item { font-size: 16px; height: 20px; }
     .effect { font-size: 13px; height: 16px; }
+}
+@media (max-width: 335px) {
+    .brand { x: 87px; width: 168px; }
+    .emblem { width: 29px; height: 29px; }
+    .travel, .status { x: 87px; width: 163px; }
+    .compass { width: 21px; height: 21px; }
+    .item { font-size: 14px; }
+    .effect { font-size: 12px; }
+    .fish-title { font-size: 22px; }
+    .hint-text { font-size: 13px; }
+    .detail { font-size: 15px; }
+    .plate { width: 266px; }
+}
+@media (max-height: 350px) {
+    .market { gap: 1px; }
+    .offer { height: 43px; }
+    .info, .tag { height: 39px; }
+    .ledger, .index { font-size: 13px; height: 16px; }
+    .modal { gap: 1px; }
+    .brand { height: 63px; y: -37px; }
+    .travel { y: -93px; }
 }
