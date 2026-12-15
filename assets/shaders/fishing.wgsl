@@ -4,7 +4,8 @@ fn ring(p:vec2f,r:f32,width:f32)->f32{
     return 1.-smoothstep(width,width+.0015,abs(length(p)-r));
 }
 fn sprite_shader(input:SpriteShaderInput)->vec4f{
-    let aspect=input.params.w;
+    let aspect=abs(input.params.w);
+    let titan=input.params.w<0.;
     let p=input.local_uv*vec2f(aspect,1.);
     let t=input.time;
     let action=input.params.z;
@@ -21,6 +22,19 @@ fn sprite_shader(input:SpriteShaderInput)->vec4f{
     let projected=clamp(.44+2.15*(shore.y-.406),.48,1.32);
     let scale=select(projected,mix(1.32,projected,flight),idle || action>0.);
     let delta=(p-shore)/scale;
+    // A swimming silhouette beneath the float marks every fifth catch.
+    if titan && input.local_uv.y>.406 {
+        let v=delta-vec2f(.023*sin(t*4.),.036);
+        let swim=sin(v.x*23.-t*8.);
+        let y=v.y+.014*swim*smoothstep(-.04,.19,v.x);
+        let body=length(vec2f(v.x*6.8,y*25.));
+        let tail=abs(y)-.46*(v.x-.12);
+        let fin=abs(y)-.062+abs(v.x-.033)*.55;
+        let shape=min((body-1.)*.04,min(fin,max(tail,v.x-.224+abs(y)*.36)));
+        let eye=length(vec2f(v.x+.105,abs(y)-.012));
+        let glow=exp(-eye*190.);
+        c=vec4f(vec3f(.012,.015,.054)+glow*vec3f(2.,.59,.04),.68*(1.-smoothstep(-.002,.006,shape)));
+    }
     // Concentric surface waves and beads of spray.
     for(var i=0;i<3;i++){
         let age=fract(t*(.55+pull)+f32(i)/3.);

@@ -34,10 +34,17 @@ ui('logo','title','Stillwater','brand')
 ui('clock','caption','Pineglass Lake  ·  16:10','brand')
 ui('tools','row tools')
 for key,label in [('coins','0 coins'),('journal','Journal'),('tackle','Tackle')]:
-    ui(key,'glass tab row',None,'tools',key!='coins')
+    if key=='coins':
+        ui('coins','column tab bank',parent='tools',button=True)
+        ui('shop-title','shop-title','Upgrades','coins')
+        ui('coins-text','balance','0 coins','coins')
+        continue
+    ui(key,'glass tab row',None,'tools',True)
     ui(key+'-text','tab-text',label,key)
 ui('travel','row glass travel',button=True)
 ui('destination','destination','Fly to Starfall','travel')
+ui('status','glass row status')
+ui('income','income','Next boss in 5','status')
 ui('control','column control')
 ui('hint','glass hint row',parent='control')
 ui('hint-text','hint-text','Tap the lake to cast','hint')
@@ -64,4 +71,27 @@ for key,label in [('prev','Prev'),('next','Next')]:
 for key,label in [('upgrade','Upgrade'),('sound','Sound on'),('close','Back to fishing')]:
     ui(key,'row gold smaller',parent='modal',button=True)
     ui(key+'-label','action smaller-text',label,key)
+ui('market','column market')
+ui('ledger','ledger','0 coins','market')
+ui('departments','row departments',parent='market')
+for key,label in [('backshop','<'),('aisle','Fleet'),('forwardshop','>')]:
+    if key=='aisle':
+        ui(key,'title aisle',label,'departments')
+    else:
+        ui(key,'row nav',parent='departments',button=True)
+        ui(key+'-text','nav-text',label,key)
+ui('index','index','1 / 10','market')
+for i in range(4):
+    key='buy'+str(i)
+    ui(key,'row offer',parent='market',button=True)
+    ui(key+'-info','column info',parent=key)
+    ui(key+'-name','item','Otter',key+'-info')
+    ui(key+'-desc','effect','Income',key+'-info')
+    ui(key+'-tag','column tag',parent=key)
+    ui(key+'-cost','cost','10',key+'-tag')
+    ui(key+'-qty','qty','Buy 1',key+'-tag')
+ui('actions','row actions',parent='market')
+for key,label in [('bulk','Buy 1'),('haul','Haul +1'),('resume','Fish')]:
+    ui(key,'row shopbtn '+key,parent='actions',button=True)
+    ui(key+'-text','shoplabel',label,key)
 (assets/'lake.scene').write_text(json.dumps(dict(format_version=10,metadata={'name':'Stillwater'},entities=entities),indent=2)+'\n')

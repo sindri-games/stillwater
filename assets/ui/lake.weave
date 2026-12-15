@@ -80,3 +80,49 @@
 @media (max-height: 510px) {
     .travel { y: -110px; height: 36px; }
 }
+
+.bank { background: #114944; border: 2px solid #72ddba; border-radius: 17px; gap: 0px; }
+.bank:hover { background: #207968; }
+.shop-title { font-size: 17px; height: 20px; width: 95px; }
+.balance { font-size: 14px; height: 17px; width: 95px; }
+.status { anchor: top_right; x: -178px; y: -101px; width: 265px; height: 33px; }
+.income { width: 260px; height: 20px; font-size: 15px; color: #baffdf; }
+.market { anchor: center; width: min(98vw,414px); height: min(98vh,534px); gap: 9px; border-radius: 26px; border: 2px solid #eec585; background: #082330fc; box-shadow: 0px 7px 0px #03142677; }
+.ledger { width: 300px; height: 23px; color: #94f5cb; font-size: 18px; }
+.departments, .actions { width: 300px; height: 46px; gap: 7px; }
+.nav { width: 44px; height: 42px; background: #235066; border-radius: 15px; }
+.nav-text { width: 38px; height: 29px; font-size: 24px; color: #ffdf98; }
+.aisle { width: 194px; height: 36px; line-height: 35px; font-size: 25px; }
+.index { width: 304px; height: 19px; font-size: 14px; color: #b3cdd8; }
+.offer { width: min(94vw,380px); height: 76px; background: #133948; border: 1px solid #335366; border-radius: 15px; gap: 4px; }
+.offer.available { background: #134643; border: 1px solid #44997f; }
+.offer:hover, .nav:hover, .shopbtn:hover { background: #286477; }
+.info { width: min(63vw,265px); height: 54px; gap: 3px; }
+.item { width: min(63vw,265px); height: 23px; font-size: 19px; color: #fff1c4; }
+.effect { width: min(63vw,265px); height: 19px; font-size: 15px; color: #afd6de; }
+.tag { width: 85px; height: 53px; background: #092431; border-radius: 12px; gap: 0px; }
+.tag.lit { background: #216d57; }
+.cost { width: 83px; height: 22px; color: #ffdc89; font-size: 18px; }
+.qty { width: 83px; height: 17px; font-size: 13px; }
+.shopbtn { width: 82px; height: 45px; border-radius: 15px; background: #235066; }
+.shoplabel { width: 81px; height: 22px; font-size: 16px; }
+.haul { width: 120px; background: #f9bd5e; }
+.haul:hover { background: #ffdc91; }
+.haul:active { background: #eb9348; }
+#haul-text { width: 119px; color: #422312; font-size: 18px; }
+@media (max-width: 610px) {
+    .status { anchor: top_left; x: 90px; y: -155px; width: 164px; }
+    .income { width: 160px; font-size: 13px; }
+    .item { font-size: 16px; }
+    .effect { font-size: 13px; }
+}
+@media (max-height: 540px) {
+    .market { gap: 3px; }
+    .offer { height: 49px; }
+    .info, .tag { height: 43px; gap: 0px; }
+    .departments, .actions, .nav, .shopbtn { height: 35px; }
+    .index { height: 17px; }
+    .ledger { height: 20px; }
+    .item { font-size: 16px; height: 20px; }
+    .effect { font-size: 13px; height: 16px; }
+}

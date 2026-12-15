@@ -1,0 +1,8 @@
+wait:0.1 click:coins expect:Fishing.panel=4 click:buy0 expect:Fishing.ranks=0
+click:haul click:haul click:haul click:haul expect:Fishing.coins=10
+click:buy1 expect:Fishing.coins=0 expect:Fishing.rate=1
+wait:1.5 expect:Fishing.combo=0 expect:Fishing.coins=1
+set:Fishing.coins=22 click:bulk click:buy0 expect:Fishing.ranks=3 expect:Fishing.tap=3
+click:backshop expect:Fishing.aisle=9 set:Fishing.coins=25000 click:buy3
+expect:Fishing.rate=2 expect:Fishing.tap=6
+click:forwardshop click:resume expect:Fishing.panel=0

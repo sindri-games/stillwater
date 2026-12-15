@@ -1,0 +1,8 @@
+wait:0.1 set:Fishing.caught=4 click:travel move:1010,421 down up wait:1.1
+expect:Fishing.boss=1 expect:Fishing.phase=2 click:cast expect:Fishing.strike=1
+wait:0.8 expect:Fishing.phase=3 click:cast hold:Space wait:0.78 release:Space
+expect:Fishing.run>0 set:Fishing.counter=-1 key:ArrowLeft expect:Fishing.run=0
+hold:Space wait:0.85 release:Space set:Fishing.counter=1 key:ArrowRight
+hold:Space wait:0.68 release:Space
+expect:Fishing.panel=3 expect:Fishing.caught=5 expect:Fishing.coins>500
+expect:Fishing.rush>28 click:close click:coins click:haul expect:Fishing.coins=573
