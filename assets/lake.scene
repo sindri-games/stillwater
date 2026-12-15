@@ -281,9 +281,9 @@
       "components": {
         "weave.style": {
           "classes": [
-            "glass",
+            "column",
             "tab",
-            "row"
+            "bank"
           ]
         },
         "sindri.ui.shape": {
@@ -304,9 +304,37 @@
           "corner_radius": 0.0,
           "layer": 109,
           "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "coins"
         }
       },
       "parent": "tools"
+    },
+    {
+      "id": "shop-title",
+      "name": "shop-title",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "shop-title"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Upgrades",
+          "font": "fonts/AlegreyaSC-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 110,
+          "anchor": "center"
+        }
+      },
+      "parent": "coins"
     },
     {
       "id": "coins-text",
@@ -314,7 +342,7 @@
       "components": {
         "weave.style": {
           "classes": [
-            "tab-text"
+            "balance"
           ]
         },
         "sindri.ui.text": {
@@ -327,7 +355,7 @@
             1,
             1
           ],
-          "layer": 110,
+          "layer": 111,
           "anchor": "center"
         }
       },
@@ -360,7 +388,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 111,
+          "layer": 112,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -388,7 +416,7 @@
             1,
             1
           ],
-          "layer": 112,
+          "layer": 113,
           "anchor": "center"
         }
       },
@@ -421,7 +449,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 113,
+          "layer": 114,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -449,7 +477,7 @@
             1,
             1
           ],
-          "layer": 114,
+          "layer": 115,
           "anchor": "center"
         }
       },
@@ -482,7 +510,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 115,
+          "layer": 116,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -510,11 +538,69 @@
             1,
             1
           ],
-          "layer": 116,
+          "layer": 117,
           "anchor": "center"
         }
       },
       "parent": "travel"
+    },
+    {
+      "id": "status",
+      "name": "status",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "glass",
+            "row",
+            "status"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 118,
+          "anchor": "center"
+        }
+      },
+      "parent": "hud"
+    },
+    {
+      "id": "income",
+      "name": "income",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "income"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Next boss in 5",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 119,
+          "anchor": "center"
+        }
+      },
+      "parent": "status"
     },
     {
       "id": "control",
@@ -542,7 +628,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 117,
+          "layer": 120,
           "anchor": "center"
         }
       },
@@ -575,7 +661,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 118,
+          "layer": 121,
           "anchor": "center"
         }
       },
@@ -600,7 +686,7 @@
             1,
             1
           ],
-          "layer": 119,
+          "layer": 122,
           "anchor": "center"
         }
       },
@@ -632,7 +718,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 120,
+          "layer": 123,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -660,7 +746,7 @@
             1,
             1
           ],
-          "layer": 121,
+          "layer": 124,
           "anchor": "center"
         }
       },
@@ -693,7 +779,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 122,
+          "layer": 125,
           "anchor": "center"
         }
       },
@@ -725,7 +811,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 123,
+          "layer": 126,
           "anchor": "center"
         }
       },
@@ -750,7 +836,7 @@
             1,
             1
           ],
-          "layer": 124,
+          "layer": 127,
           "anchor": "center"
         }
       },
@@ -782,7 +868,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 125,
+          "layer": 128,
           "anchor": "center"
         }
       },
@@ -806,7 +892,7 @@
             1,
             1
           ],
-          "layer": 126,
+          "layer": 129,
           "anchor": "center",
           "fill": {
             "amount": 0.5,
@@ -842,7 +928,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 127,
+          "layer": 130,
           "anchor": "center"
         }
       },
@@ -867,7 +953,7 @@
             1,
             1
           ],
-          "layer": 128,
+          "layer": 131,
           "anchor": "center"
         }
       },
@@ -899,7 +985,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 129,
+          "layer": 132,
           "anchor": "center"
         }
       },
@@ -923,7 +1009,7 @@
             1,
             1
           ],
-          "layer": 130,
+          "layer": 133,
           "anchor": "center",
           "fill": {
             "amount": 0.5,
@@ -959,7 +1045,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 131,
+          "layer": 134,
           "anchor": "center"
         }
       },
@@ -984,7 +1070,7 @@
             1,
             1
           ],
-          "layer": 132,
+          "layer": 135,
           "anchor": "center"
         }
       },
@@ -1010,7 +1096,7 @@
             1,
             1
           ],
-          "layer": 133,
+          "layer": 136,
           "anchor": "center"
         }
       },
@@ -1042,7 +1128,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 134,
+          "layer": 137,
           "anchor": "center"
         }
       },
@@ -1065,7 +1151,7 @@
             1,
             1
           ],
-          "layer": 135,
+          "layer": 138,
           "anchor": "center"
         }
       },
@@ -1088,7 +1174,7 @@
             1,
             1
           ],
-          "layer": 136,
+          "layer": 139,
           "anchor": "center"
         }
       },
@@ -1111,7 +1197,7 @@
             1,
             1
           ],
-          "layer": 137,
+          "layer": 140,
           "anchor": "center"
         }
       },
@@ -1134,7 +1220,7 @@
             1,
             1
           ],
-          "layer": 138,
+          "layer": 141,
           "anchor": "center"
         }
       },
@@ -1157,7 +1243,7 @@
             1,
             1
           ],
-          "layer": 139,
+          "layer": 142,
           "anchor": "center"
         }
       },
@@ -1180,7 +1266,7 @@
             1,
             1
           ],
-          "layer": 140,
+          "layer": 143,
           "anchor": "center"
         }
       },
@@ -1203,7 +1289,7 @@
             1,
             1
           ],
-          "layer": 141,
+          "layer": 144,
           "anchor": "center"
         }
       },
@@ -1226,7 +1312,7 @@
             1,
             1
           ],
-          "layer": 142,
+          "layer": 145,
           "anchor": "center"
         }
       },
@@ -1251,7 +1337,7 @@
             1,
             1
           ],
-          "layer": 143,
+          "layer": 146,
           "anchor": "center"
         }
       },
@@ -1276,7 +1362,7 @@
             1,
             1
           ],
-          "layer": 144,
+          "layer": 147,
           "anchor": "center"
         }
       },
@@ -1308,7 +1394,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 145,
+          "layer": 148,
           "anchor": "center"
         }
       },
@@ -1341,7 +1427,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 146,
+          "layer": 149,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1369,7 +1455,7 @@
             1,
             1
           ],
-          "layer": 147,
+          "layer": 150,
           "anchor": "center"
         }
       },
@@ -1402,7 +1488,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 148,
+          "layer": 151,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1430,7 +1516,7 @@
             1,
             1
           ],
-          "layer": 149,
+          "layer": 152,
           "anchor": "center"
         }
       },
@@ -1463,7 +1549,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 150,
+          "layer": 153,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1492,7 +1578,7 @@
             1,
             1
           ],
-          "layer": 151,
+          "layer": 154,
           "anchor": "center"
         }
       },
@@ -1525,7 +1611,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 152,
+          "layer": 155,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1554,7 +1640,7 @@
             1,
             1
           ],
-          "layer": 153,
+          "layer": 156,
           "anchor": "center"
         }
       },
@@ -1587,7 +1673,7 @@
           ],
           "stroke_width": 0.0,
           "corner_radius": 0.0,
-          "layer": 154,
+          "layer": 157,
           "anchor": "center"
         },
         "sindri.ui.button": {
@@ -1616,11 +1702,1282 @@
             1,
             1
           ],
-          "layer": 155,
+          "layer": 158,
           "anchor": "center"
         }
       },
       "parent": "close"
+    },
+    {
+      "id": "market",
+      "name": "market",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "column",
+            "market"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 159,
+          "anchor": "center"
+        }
+      },
+      "parent": "hud"
+    },
+    {
+      "id": "ledger",
+      "name": "ledger",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "ledger"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "0 coins",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 160,
+          "anchor": "center"
+        }
+      },
+      "parent": "market"
+    },
+    {
+      "id": "departments",
+      "name": "departments",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "departments"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 161,
+          "anchor": "center"
+        }
+      },
+      "parent": "market"
+    },
+    {
+      "id": "backshop",
+      "name": "backshop",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "nav"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 162,
+          "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "backshop"
+        }
+      },
+      "parent": "departments"
+    },
+    {
+      "id": "backshop-text",
+      "name": "backshop-text",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "nav-text"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "<",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 163,
+          "anchor": "center"
+        }
+      },
+      "parent": "backshop"
+    },
+    {
+      "id": "aisle",
+      "name": "aisle",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "title",
+            "aisle"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Fleet",
+          "font": "fonts/AlegreyaSC-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 164,
+          "anchor": "center"
+        }
+      },
+      "parent": "departments"
+    },
+    {
+      "id": "forwardshop",
+      "name": "forwardshop",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "nav"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 165,
+          "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "forwardshop"
+        }
+      },
+      "parent": "departments"
+    },
+    {
+      "id": "forwardshop-text",
+      "name": "forwardshop-text",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "nav-text"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": ">",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 166,
+          "anchor": "center"
+        }
+      },
+      "parent": "forwardshop"
+    },
+    {
+      "id": "index",
+      "name": "index",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "index"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "1 / 10",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 167,
+          "anchor": "center"
+        }
+      },
+      "parent": "market"
+    },
+    {
+      "id": "buy0",
+      "name": "buy0",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "offer"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 168,
+          "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "buy0"
+        }
+      },
+      "parent": "market"
+    },
+    {
+      "id": "buy0-info",
+      "name": "buy0-info",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "column",
+            "info"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 169,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy0"
+    },
+    {
+      "id": "buy0-name",
+      "name": "buy0-name",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "item"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Otter",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 170,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy0-info"
+    },
+    {
+      "id": "buy0-desc",
+      "name": "buy0-desc",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "effect"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Income",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 171,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy0-info"
+    },
+    {
+      "id": "buy0-tag",
+      "name": "buy0-tag",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "column",
+            "tag"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 172,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy0"
+    },
+    {
+      "id": "buy0-cost",
+      "name": "buy0-cost",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "cost"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "10",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 173,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy0-tag"
+    },
+    {
+      "id": "buy0-qty",
+      "name": "buy0-qty",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "qty"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Buy 1",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 174,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy0-tag"
+    },
+    {
+      "id": "buy1",
+      "name": "buy1",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "offer"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 175,
+          "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "buy1"
+        }
+      },
+      "parent": "market"
+    },
+    {
+      "id": "buy1-info",
+      "name": "buy1-info",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "column",
+            "info"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 176,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy1"
+    },
+    {
+      "id": "buy1-name",
+      "name": "buy1-name",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "item"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Otter",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 177,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy1-info"
+    },
+    {
+      "id": "buy1-desc",
+      "name": "buy1-desc",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "effect"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Income",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 178,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy1-info"
+    },
+    {
+      "id": "buy1-tag",
+      "name": "buy1-tag",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "column",
+            "tag"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 179,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy1"
+    },
+    {
+      "id": "buy1-cost",
+      "name": "buy1-cost",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "cost"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "10",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 180,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy1-tag"
+    },
+    {
+      "id": "buy1-qty",
+      "name": "buy1-qty",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "qty"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Buy 1",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 181,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy1-tag"
+    },
+    {
+      "id": "buy2",
+      "name": "buy2",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "offer"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 182,
+          "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "buy2"
+        }
+      },
+      "parent": "market"
+    },
+    {
+      "id": "buy2-info",
+      "name": "buy2-info",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "column",
+            "info"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 183,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy2"
+    },
+    {
+      "id": "buy2-name",
+      "name": "buy2-name",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "item"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Otter",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 184,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy2-info"
+    },
+    {
+      "id": "buy2-desc",
+      "name": "buy2-desc",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "effect"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Income",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 185,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy2-info"
+    },
+    {
+      "id": "buy2-tag",
+      "name": "buy2-tag",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "column",
+            "tag"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 186,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy2"
+    },
+    {
+      "id": "buy2-cost",
+      "name": "buy2-cost",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "cost"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "10",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 187,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy2-tag"
+    },
+    {
+      "id": "buy2-qty",
+      "name": "buy2-qty",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "qty"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Buy 1",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 188,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy2-tag"
+    },
+    {
+      "id": "buy3",
+      "name": "buy3",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "offer"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 189,
+          "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "buy3"
+        }
+      },
+      "parent": "market"
+    },
+    {
+      "id": "buy3-info",
+      "name": "buy3-info",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "column",
+            "info"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 190,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy3"
+    },
+    {
+      "id": "buy3-name",
+      "name": "buy3-name",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "item"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Otter",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 191,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy3-info"
+    },
+    {
+      "id": "buy3-desc",
+      "name": "buy3-desc",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "effect"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Income",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 192,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy3-info"
+    },
+    {
+      "id": "buy3-tag",
+      "name": "buy3-tag",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "column",
+            "tag"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 193,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy3"
+    },
+    {
+      "id": "buy3-cost",
+      "name": "buy3-cost",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "cost"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "10",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 194,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy3-tag"
+    },
+    {
+      "id": "buy3-qty",
+      "name": "buy3-qty",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "qty"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Buy 1",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 195,
+          "anchor": "center"
+        }
+      },
+      "parent": "buy3-tag"
+    },
+    {
+      "id": "actions",
+      "name": "actions",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "actions"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 196,
+          "anchor": "center"
+        }
+      },
+      "parent": "market"
+    },
+    {
+      "id": "bulk",
+      "name": "bulk",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "shopbtn",
+            "bulk"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 197,
+          "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "bulk"
+        }
+      },
+      "parent": "actions"
+    },
+    {
+      "id": "bulk-text",
+      "name": "bulk-text",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "shoplabel"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Buy 1",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 198,
+          "anchor": "center"
+        }
+      },
+      "parent": "bulk"
+    },
+    {
+      "id": "haul",
+      "name": "haul",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "shopbtn",
+            "haul"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 199,
+          "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "haul"
+        }
+      },
+      "parent": "actions"
+    },
+    {
+      "id": "haul-text",
+      "name": "haul-text",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "shoplabel"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Haul +1",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 200,
+          "anchor": "center"
+        }
+      },
+      "parent": "haul"
+    },
+    {
+      "id": "resume",
+      "name": "resume",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "shopbtn",
+            "resume"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 201,
+          "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "resume"
+        }
+      },
+      "parent": "actions"
+    },
+    {
+      "id": "resume-text",
+      "name": "resume-text",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "shoplabel"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Fish",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 202,
+          "anchor": "center"
+        }
+      },
+      "parent": "resume"
     }
   ]
 }

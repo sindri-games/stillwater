@@ -8,6 +8,29 @@ fn sprite_shader(input:SpriteShaderInput)->vec4f {
     let t=abs(input.params.y);
     let hot=input.params.y<0.;
     let day=clamp(.53+sin((16.15+t*.1-6.)*.2617994)*2.8,0.,1.);
+    // Spinning doubloons behind the market during a combo or gold rush.
+    if input.params.z < -3. {
+        let grid=vec2f(p.x*aspect*9.,p.y*3.5);
+        let col=floor(grid.x);
+        let speed=1.2+seed(col)*1.3+.04*input.params.w;
+        let drop=grid.y-t*speed+seed(col+22.)*19.;
+        let key=col*47.+floor(drop);
+        let pos=vec2f((fract(grid.x)-.5)*.11+.017*sin(key+t*2.),(fract(drop)-.5)*.285);
+        let spin=.19+.81*abs(sin(t*4.+key));
+        let r=length(pos*vec2f(1./spin,1.));
+        if r<.014 {
+            let rim=step(.011,r);
+            return vec4f(vec3f(1.,.52,.035)+vec3f(0.,.37,.45)*max(rim,step(.005,pos.y-pos.x)),.92);
+        }
+    } else if input.params.z<0. {
+        let gold=input.params.z < -2.;
+        let d=(p-vec2f(fract(-input.params.z),input.params.w))*vec2f(aspect,1.);
+        let r=length(d);
+        let edge=abs(r-.06-.004*sin(t*16.));
+        let tint=select(vec3f(.21,.82,1.),vec3f(1.,.58,.025),gold);
+        let a=exp(-edge*95.)+1.-smoothstep(.003,.006,edge);
+        if r<.1 {return vec4f(tint,min(1.,a*select(.49,1.,gold)));}
+    }
     // The run direction uses the otherwise idle halo channel during a fight.
     if input.params.z==0. && abs(input.params.w)>.9 {
         let dir=input.params.w;

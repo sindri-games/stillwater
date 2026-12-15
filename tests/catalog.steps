@@ -1,0 +1,12 @@
+wait:0.1 set:Fishing.coins=1000000000 click:coins
+click:buy0 click:buy1 click:buy2 click:buy3 click:forwardshop
+expect:Fishing.aisle=1 click:buy0 click:buy1 click:buy2 click:buy3 click:forwardshop
+expect:Fishing.aisle=2 click:buy0 click:buy1 click:buy2 click:buy3 click:forwardshop
+expect:Fishing.aisle=3 click:buy0 click:buy1 click:buy2 click:buy3 click:forwardshop
+expect:Fishing.aisle=4 click:buy0 click:buy1 click:buy2 click:buy3 click:forwardshop
+expect:Fishing.aisle=5 click:buy0 click:buy1 click:buy2 click:buy3 click:forwardshop
+expect:Fishing.aisle=6 click:buy0 click:buy1 click:buy2 click:buy3 click:forwardshop
+expect:Fishing.aisle=7 click:buy0 click:buy1 click:buy2 click:buy3 click:forwardshop
+expect:Fishing.aisle=8 click:buy0 click:buy1 click:buy2 click:buy3 click:forwardshop
+expect:Fishing.aisle=9 click:buy0 click:buy1 click:buy2 click:buy3 click:forwardshop
+expect:Fishing.aisle=0 expect:Fishing.ranks=40 expect:Fishing.rate>5000000 expect:Fishing.tap>100000

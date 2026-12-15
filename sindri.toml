@@ -3,4 +3,4 @@ format_version = 1
 name = "Stillwater"
 main_scene = "assets/lake.scene"
 [assets]
-include = ["ui/lake.weave", "audio/cast.wav", "audio/bite.wav", "audio/catch.wav", "audio/lost.wav", "audio/splash.wav"]
+include = ["ui/lake.weave", "audio/cast.wav", "audio/bite.wav", "audio/catch.wav", "audio/lost.wav", "audio/plink.wav", "audio/coin.wav", "audio/splash.wav"]
