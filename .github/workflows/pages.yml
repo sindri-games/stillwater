@@ -1,0 +1,127 @@
+name: Stillwater
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Check out Stillwater
+        uses: actions/checkout@v4
+        with:
+          path: stillwater
+          fetch-depth: 2
+      - name: Read the engine pin
+        id: pin
+        run: echo "sha=$(tr -d '\r\n' < stillwater/.sindri-engine)" >> "$GITHUB_OUTPUT"
+      - name: Restore engine tools for this pin
+        id: tools
+        uses: actions/cache@v4
+        with:
+          path: tools-bin
+          key: sindri-tools-v1-${{ runner.os }}-${{ steps.pin.outputs.sha }}
+      - name: Install Linux libraries (audio, input, software Vulkan)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libudev-dev pkg-config libvulkan1 mesa-vulkan-drivers
+      - name: Check out pinned Sindri
+        if: steps.tools.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: vardirhq/sindri-engine
+          ref: ${{ steps.pin.outputs.sha }}
+          path: sindri-engine
+      - name: Install Rust
+        if: steps.tools.outputs.cache-hit != 'true'
+        uses: dtolnay/rust-toolchain@1.95.0
+      - name: Build sindri, decay-lsp and sindri-export
+        if: steps.tools.outputs.cache-hit != 'true'
+        working-directory: sindri-engine
+        run: |
+          cargo build --locked --release -p sindri-cli -p decay-lsp -p sindri-export --bin sindri --bin decay-lsp --bin sindri-export
+          mkdir -p ../tools-bin
+          cp target/release/sindri target/release/decay-lsp target/release/sindri-export ../tools-bin/
+      - name: Check Decay scripts
+        run: tools-bin/decay-lsp --check stillwater
+      - name: Check the project
+        run: tools-bin/sindri project check stillwater
+      - name: Play the scripted runs
+        run: stillwater/tests/play.sh "$PWD/tools-bin/sindri" "$PWD/shots"
+      - name: Check HUD spacing and hit areas
+        run: python3 stillwater/tests/check_hud_layout.py "$PWD/tools-bin/sindri"
+      - name: Check planning controls on phone layouts
+        run: |
+          for size in 390x844 844x390; do
+            for name in hospital lot-size multi-square map-overlays inspect-footprint budget-breakdown inspect-coverage zone-road-resize growth-pollution-maps wind-smoke smoke-screen-edge timber-street timber-high-street street-furniture construction-stages pedestrians seasons utility-capacity resident-commute starter-street; do
+              if [ "$name" = zone-road-resize ] || [ "$name" = wind-smoke ] ||
+                 [ "$name" = pedestrians ] || [ "$name" = resident-commute ]; then
+                # The camera uses a vertical field of view. Scale the fixture's
+                # pointer offsets from screen center by the viewport height.
+                steps="$(awk -v w="${size%x*}" -v h="${size#*x}" -F '[:,]' '
+                  /^move:/ { printf "move:%d,%d ", w/2+($2-640)*h/720, h/2+($3-360)*h/720; next }
+                  !/^#/ { printf "%s ", $0 }
+                ' "stillwater/tests/play/$name.steps")"
+              else
+                steps="$(sed 's/#.*//' "stillwater/tests/play/$name.steps" | tr '\n' ' ')"
+              fi
+              tools-bin/sindri play run stillwater --scene classic.scene --steps "$steps" --size "$size" \
+                --shots "$PWD/shots/$name-$size" --format json >"$PWD/shots/$name-$size.json"
+            done
+          done
+      - name: Check the compact portrait controls
+        run: |
+          steps="$(sed 's/#.*//' stillwater/tests/play/phone/compact-hud.steps | tr '\n' ' ')"
+          tools-bin/sindri play run stillwater --scene classic.scene --steps "$steps" --size 390x844 \
+            --shots "$PWD/shots/compact-hud" --format json >"$PWD/shots/compact-hud.json"
+      - name: Picture the building review sheet and the stress scene
+        if: always()
+        run: |
+          tools-bin/sindri render capture stillwater --scene review.scene --size 1600x1000 --steps "wait:0.1" --out shots/review.png
+          tools-bin/sindri render capture stillwater --scene stress.scene --size 1280x720 --steps "wait:0.1" --out shots/stress.png
+      - name: Capture the crowd fixtures with the native player
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ] &&
+            git -C stillwater diff --quiet HEAD^1 HEAD -- tools/crowd_scenes.py tools/crowd_benchmark.cjs .sindri-engine; then
+            exit 0
+          fi
+          bench="$RUNNER_TEMP/stillwater-native-crowd"
+          python3 stillwater/tools/crowd_scenes.py "$bench"
+          for name in overview-2500 street-2500; do
+            tools-bin/sindri render capture "$bench/$name" --size 1280x720 --steps "wait:0.1" --out "shots/crowd-$name.png"
+          done
+      - name: Upload pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stillwater-shots-${{ github.run_id }}
+          path: shots
+          if-no-files-found: warn
+
+  web:
+    name: Browser build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: generators
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/web
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,9 @@
+wait:0.2 click:cast wait:0.8 expect:Fishing.phase=2
+wait:3.6 expect:Fishing.phase=3 click:cast wait:0.1 expect:Fishing.phase=4
+hold:Space wait:0.9 release:Space wait:0.68
+hold:Space wait:0.9 release:Space wait:0.68
+hold:Space wait:0.9 release:Space wait:0.68
+hold:Space wait:0.9 release:Space wait:0.11
+expect:Fishing.caught=1 expect:Fishing.coins>0 expect:Fishing.panel=3
+click:close click:journal expect:Fishing.panel=1 expect:Fishing.species=1
+click:next click:prev click:close expect:Fishing.panel=0

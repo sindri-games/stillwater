@@ -1,0 +1,1487 @@
+{
+  "format_version": 10,
+  "metadata": {
+    "name": "Stillwater"
+  },
+  "entities": [
+    {
+      "id": "camera",
+      "name": "camera",
+      "components": {
+        "sindri.camera": {
+          "projection": "orthographic",
+          "vertical_size": 2,
+          "near": 0.1,
+          "far": 100,
+          "fit": "height"
+        }
+      },
+      "transform_3d": {
+        "position": [
+          0,
+          0,
+          10
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "lake",
+      "name": "lake",
+      "components": {
+        "sindri.sprite": {
+          "texture": "art/lake.png",
+          "layer": 0,
+          "tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "shader": "shaders/lake.wgsl",
+          "shader_params": [
+            1.778,
+            0.0,
+            16.15,
+            0.0
+          ]
+        },
+        "sindri.script": {
+          "source": "scripts/lake.decay",
+          "script": "Lake",
+          "properties": {}
+        }
+      },
+      "transform_3d": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3.556,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "id": "shore",
+      "name": "shore",
+      "components": {
+        "sindri.sprite": {
+          "texture": "art/white.png",
+          "layer": 1,
+          "tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "shader": "shaders/shore.wgsl",
+          "shader_params": [
+            1.778,
+            0.0,
+            16.15,
+            0.0
+          ]
+        },
+        "sindri.script": {
+          "source": "scripts/lake.decay",
+          "script": "Shore",
+          "properties": {}
+        }
+      },
+      "transform_3d": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3.556,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "id": "rod",
+      "name": "rod",
+      "components": {
+        "sindri.sprite": {
+          "texture": "art/white.png",
+          "layer": 2,
+          "tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "shader": "shaders/fishing.wgsl",
+          "shader_params": [
+            1.778,
+            0.0,
+            16.15,
+            0.0
+          ]
+        },
+        "sindri.script": {
+          "source": "scripts/lake.decay",
+          "script": "Rod",
+          "properties": {}
+        }
+      },
+      "transform_3d": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3.556,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "id": "hud",
+      "name": "hud",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "hud"
+          ]
+        }
+      }
+    },
+    {
+      "id": "brand",
+      "name": "brand",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "brand",
+            "glass",
+            "column"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 105,
+          "anchor": "center"
+        }
+      },
+      "parent": "hud"
+    },
+    {
+      "id": "logo",
+      "name": "logo",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "title"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Stillwater",
+          "font": "fonts/AlegreyaSC-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 106,
+          "anchor": "center"
+        }
+      },
+      "parent": "brand"
+    },
+    {
+      "id": "clock",
+      "name": "clock",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "caption"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Pineglass Lake  \u00b7  16:10",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 107,
+          "anchor": "center"
+        }
+      },
+      "parent": "brand"
+    },
+    {
+      "id": "tools",
+      "name": "tools",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "tools"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 108,
+          "anchor": "center"
+        }
+      },
+      "parent": "hud"
+    },
+    {
+      "id": "coins",
+      "name": "coins",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "glass",
+            "tab",
+            "row"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 109,
+          "anchor": "center"
+        }
+      },
+      "parent": "tools"
+    },
+    {
+      "id": "coins-text",
+      "name": "coins-text",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "tab-text"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "0 coins",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 110,
+          "anchor": "center"
+        }
+      },
+      "parent": "coins"
+    },
+    {
+      "id": "journal",
+      "name": "journal",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "glass",
+            "tab",
+            "row"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 111,
+          "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "journal"
+        }
+      },
+      "parent": "tools"
+    },
+    {
+      "id": "journal-text",
+      "name": "journal-text",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "tab-text"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Journal",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 112,
+          "anchor": "center"
+        }
+      },
+      "parent": "journal"
+    },
+    {
+      "id": "tackle",
+      "name": "tackle",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "glass",
+            "tab",
+            "row"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 113,
+          "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "tackle"
+        }
+      },
+      "parent": "tools"
+    },
+    {
+      "id": "tackle-text",
+      "name": "tackle-text",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "tab-text"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Tackle",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 114,
+          "anchor": "center"
+        }
+      },
+      "parent": "tackle"
+    },
+    {
+      "id": "control",
+      "name": "control",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "column",
+            "control"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 115,
+          "anchor": "center"
+        }
+      },
+      "parent": "hud"
+    },
+    {
+      "id": "hint",
+      "name": "hint",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "glass",
+            "hint",
+            "row"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 116,
+          "anchor": "center"
+        }
+      },
+      "parent": "control"
+    },
+    {
+      "id": "hint-text",
+      "name": "hint-text",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "hint-text"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Tap the lake to cast",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 117,
+          "anchor": "center"
+        }
+      },
+      "parent": "hint"
+    },
+    {
+      "id": "cast",
+      "name": "cast",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "gold"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 118,
+          "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "cast"
+        }
+      },
+      "parent": "control"
+    },
+    {
+      "id": "verb",
+      "name": "verb",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "action"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Cast line",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 119,
+          "anchor": "center"
+        }
+      },
+      "parent": "cast"
+    },
+    {
+      "id": "meters",
+      "name": "meters",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "glass",
+            "column",
+            "meters"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 120,
+          "anchor": "center"
+        }
+      },
+      "parent": "hud"
+    },
+    {
+      "id": "reeled-row",
+      "name": "reeled-row",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "meter"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 121,
+          "anchor": "center"
+        }
+      },
+      "parent": "meters"
+    },
+    {
+      "id": "reeled-label",
+      "name": "reeled-label",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "metric"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Reeled",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 122,
+          "anchor": "center"
+        }
+      },
+      "parent": "reeled-row"
+    },
+    {
+      "id": "reeled-track",
+      "name": "reeled-track",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "track",
+            "row"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 123,
+          "anchor": "center"
+        }
+      },
+      "parent": "reeled-row"
+    },
+    {
+      "id": "reeled",
+      "name": "reeled",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "fill",
+            "reeled"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/white.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 124,
+          "anchor": "center",
+          "fill": {
+            "amount": 0.5,
+            "from": "left"
+          }
+        }
+      },
+      "parent": "reeled-track"
+    },
+    {
+      "id": "tension-row",
+      "name": "tension-row",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "meter"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 125,
+          "anchor": "center"
+        }
+      },
+      "parent": "meters"
+    },
+    {
+      "id": "tension-label",
+      "name": "tension-label",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "metric"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Tension",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 126,
+          "anchor": "center"
+        }
+      },
+      "parent": "tension-row"
+    },
+    {
+      "id": "tension-track",
+      "name": "tension-track",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "track",
+            "row"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 127,
+          "anchor": "center"
+        }
+      },
+      "parent": "tension-row"
+    },
+    {
+      "id": "tension",
+      "name": "tension",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "fill",
+            "tension"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/white.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 128,
+          "anchor": "center",
+          "fill": {
+            "amount": 0.5,
+            "from": "left"
+          }
+        }
+      },
+      "parent": "tension-track"
+    },
+    {
+      "id": "modal",
+      "name": "modal",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "column",
+            "modal"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 129,
+          "anchor": "center"
+        }
+      },
+      "parent": "hud"
+    },
+    {
+      "id": "eyebrow",
+      "name": "eyebrow",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "eyebrow"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Catch journal",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 130,
+          "anchor": "center"
+        }
+      },
+      "parent": "modal"
+    },
+    {
+      "id": "name",
+      "name": "name",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "title",
+            "fish-title"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Rainbow trout",
+          "font": "fonts/AlegreyaSC-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 131,
+          "anchor": "center"
+        }
+      },
+      "parent": "modal"
+    },
+    {
+      "id": "fish-0",
+      "name": "fish-0",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "fish"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/fish-0.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 132,
+          "anchor": "center"
+        }
+      },
+      "parent": "modal"
+    },
+    {
+      "id": "fish-1",
+      "name": "fish-1",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "fish"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/fish-1.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 133,
+          "anchor": "center"
+        }
+      },
+      "parent": "modal"
+    },
+    {
+      "id": "fish-2",
+      "name": "fish-2",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "fish"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/fish-2.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 134,
+          "anchor": "center"
+        }
+      },
+      "parent": "modal"
+    },
+    {
+      "id": "fish-3",
+      "name": "fish-3",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "fish"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/fish-3.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 135,
+          "anchor": "center"
+        }
+      },
+      "parent": "modal"
+    },
+    {
+      "id": "fish-4",
+      "name": "fish-4",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "fish"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/fish-4.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 136,
+          "anchor": "center"
+        }
+      },
+      "parent": "modal"
+    },
+    {
+      "id": "fish-5",
+      "name": "fish-5",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "fish"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "art/fish-5.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 137,
+          "anchor": "center"
+        }
+      },
+      "parent": "modal"
+    },
+    {
+      "id": "detail",
+      "name": "detail",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "detail"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Best catch",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 138,
+          "anchor": "center"
+        }
+      },
+      "parent": "modal"
+    },
+    {
+      "id": "extra",
+      "name": "extra",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "detail"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Look for fish by the reeds",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 139,
+          "anchor": "center"
+        }
+      },
+      "parent": "modal"
+    },
+    {
+      "id": "pager",
+      "name": "pager",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "pager"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 140,
+          "anchor": "center"
+        }
+      },
+      "parent": "modal"
+    },
+    {
+      "id": "prev",
+      "name": "prev",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "glass",
+            "row",
+            "page"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 141,
+          "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "prev"
+        }
+      },
+      "parent": "pager"
+    },
+    {
+      "id": "prev-label",
+      "name": "prev-label",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "tab-text"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Prev",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 142,
+          "anchor": "center"
+        }
+      },
+      "parent": "prev"
+    },
+    {
+      "id": "next",
+      "name": "next",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "glass",
+            "row",
+            "page"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 143,
+          "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "next"
+        }
+      },
+      "parent": "pager"
+    },
+    {
+      "id": "next-label",
+      "name": "next-label",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "tab-text"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Next",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 144,
+          "anchor": "center"
+        }
+      },
+      "parent": "next"
+    },
+    {
+      "id": "upgrade",
+      "name": "upgrade",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "gold",
+            "smaller"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 145,
+          "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "upgrade"
+        }
+      },
+      "parent": "modal"
+    },
+    {
+      "id": "upgrade-label",
+      "name": "upgrade-label",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "action",
+            "smaller-text"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Upgrade",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 146,
+          "anchor": "center"
+        }
+      },
+      "parent": "upgrade"
+    },
+    {
+      "id": "sound",
+      "name": "sound",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "gold",
+            "smaller"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 147,
+          "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "sound"
+        }
+      },
+      "parent": "modal"
+    },
+    {
+      "id": "sound-label",
+      "name": "sound-label",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "action",
+            "smaller-text"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Sound on",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 148,
+          "anchor": "center"
+        }
+      },
+      "parent": "sound"
+    },
+    {
+      "id": "close",
+      "name": "close",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row",
+            "gold",
+            "smaller"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0,
+          "layer": 149,
+          "anchor": "center"
+        },
+        "sindri.ui.button": {
+          "label": "close"
+        }
+      },
+      "parent": "modal"
+    },
+    {
+      "id": "close-label",
+      "name": "close-label",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "action",
+            "smaller-text"
+          ]
+        },
+        "sindri.ui.text": {
+          "text": "Back to lake",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
+          "font_size": 0.04,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "layer": 150,
+          "anchor": "center"
+        }
+      },
+      "parent": "close"
+    }
+  ]
+}

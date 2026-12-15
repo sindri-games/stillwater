@@ -1,0 +1,4 @@
+wait:0.15 move:190,600 down up wait:0.78 expect:Fishing.phase=2 expect:Fishing.aim_y>0.67
+wait:3.65 expect:Fishing.phase=3 key:Space hold:Space wait:2.7 release:Space
+expect:Fishing.phase=5 expect:Fishing.caught=0
+wait:2 expect:Fishing.phase=0

@@ -1,0 +1,58 @@
+.hud { width: 100vw; height: 100vh; font-size: 17px; color: #fff3d9; text-align: center; }
+.row, .column { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.row { direction: row; }
+.column { direction: column; }
+.glass { background: #0a2939e8; border: 1px solid #efd596b8; border-radius: 22px; box-shadow: 0px 3px 0px #0a1b2e44; }
+.brand { anchor: top_left; x: 138px; y: -64px; width: 228px; height: 86px; gap: 0px; }
+.title { width: 210px; height: 40px; font-size: 35px; line-height: 40px; color: #ffdf98; }
+.caption { width: 208px; height: 22px; font-size: 15px; line-height: 20px; }
+.tools { anchor: top_right; x: -178px; y: -49px; width: 310px; height: 52px; }
+.tab { width: 96px; height: 47px; }
+.tab:hover { background: #24505a; }
+.tab-text { width: 94px; height: 24px; line-height: 22px; }
+#coins-text { color: #ffda88; }
+.control { anchor: bottom; y: 92px; height: 123px; width: min(96vw,410px); gap: 12px; }
+.hint { width: auto; height: 37px; padding: 0px 17px; }
+.hint-text { width: auto; height: 24px; line-height: 22px; font-size: 16px; }
+.gold { width: 208px; height: 61px; border-radius: 31px; background: #ffca6b; border: 2px solid #ffeab3; box-shadow: 0px 5px 0px #954820; }
+.gold:hover { background: #ffdc88; }
+.gold:active { background: #ffaf42; }
+.action { width: 200px; height: 34px; line-height: 34px; font-size: 27px; color: #442719; }
+.meters { anchor: bottom; y: 197px; width: 276px; height: 68px; gap: 2px; }
+.meter { height: 24px; width: 250px; }
+.metric { width: 62px; height: 23px; font-size: 15px; }
+.track { background: #244557; border-radius: 5px; width: 163px; height: 11px; }
+.fill { width: 163px; height: 11px; }
+.reeled { tint: #70e7b3; }
+.tension { tint: #ffb853; }
+.tension.danger { tint: #ff5646; }
+.modal { anchor: center; width: min(94vw,396px); height: min(96vh,456px); background: #102f3bf7;
+    border: 2px solid #f1cf85; border-radius: 28px; box-shadow: 0px 6px 0px #081b2848; gap: 10px; }
+.eyebrow { width: 290px; height: 21px; font-size: 16px; color: #a9e8dd; }
+.fish-title { width: 292px; height: 42px; font-size: 30px; }
+.fish { width: 232px; height: 138px; }
+.fish.hidden { tint: #193c4a; }
+.detail { width: 300px; height: 24px; font-size: 17px; }
+.pager { width: 266px; height: 48px; }
+.page { width: 111px; height: 45px; }
+.page:hover { background: #305863; }
+.smaller { width: 220px; height: 46px; }
+.smaller-text { font-size: 21px; }
+@media (max-width: 610px) {
+    .brand { x: 90px; y: -44px; width: 158px; height: 65px; }
+    .title { font-size: 25px; height: 29px; line-height: 29px; width: 150px; }
+    .fish-title { width: 290px; }
+    .caption { width: 155px; font-size: 12px; height: 18px; line-height: 17px; }
+    .tools { anchor: top_right; x: -62px; y: -90px; width: 103px; height: 162px; direction: column; gap: 5px; }
+    .hint-text { font-size: 14px; }
+    .hint { padding: 0px 10px; }
+}
+@media (max-height: 510px) {
+    .modal { gap: 4px; }
+    .fish { width: 123px; height: 72px; }
+    .control { y: 59px; gap: 6px; height: 108px; }
+    .gold { height: 45px; }
+    .meters { y: 150px; }
+    .hint { height: 32px; }
+    .brand { y: -46px; height: 75px; }
+}

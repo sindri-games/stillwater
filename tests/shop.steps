@@ -1,0 +1,3 @@
+wait:0.1 click:tackle click:upgrade expect:Fishing.rod=1 click:sound expect:Fishing.sound=0
+click:close set:Fishing.coins=30 click:tackle click:upgrade expect:Fishing.rod=2 expect:Fishing.coins=10
+click:close click:journal click:next click:prev click:close expect:Fishing.panel=0
